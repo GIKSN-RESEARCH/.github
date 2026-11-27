@@ -1,0 +1,18 @@
+name: RFC proposal
+description: Propose a design before writing the RFC
+labels: ["rfc", "needs-triage"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What you want to design, in a few sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why it is needed now.
+    validations:
+      required: true

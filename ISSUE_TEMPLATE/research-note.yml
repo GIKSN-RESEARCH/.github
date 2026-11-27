@@ -1,0 +1,23 @@
+name: Research note
+description: Propose a written survey or analysis for research/notes/
+labels: ["research", "needs-triage"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: e.g. KV cache layouts in existing inference engines
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question the note will answer
+      description: One or two sentences. What decision will this note help us make?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources you plan to use
+      description: Papers, codebases, docs.

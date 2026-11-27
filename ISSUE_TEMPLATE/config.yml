@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/orgs/GIKSN-RESEARCH/discussions
+    about: Ask in Discussions instead of opening an issue.
+  - name: Security problem
+    url: https://github.com/GIKSN-RESEARCH/.github/blob/main/SECURITY.md
+    about: Report privately. Do not open a public issue.

@@ -1,0 +1,37 @@
+name: Experiment
+description: Propose a measurement or test for research/experiments/
+labels: ["experiment", "needs-triage"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What will this experiment tell us?
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: What you will run and what you will measure.
+    validations:
+      required: true
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: Hardware
+      multiple: true
+      options:
+        - CPU only
+        - Kaggle 2x T4
+        - Kaggle P100
+        - Kaggle TPU v5e-8
+        - Own NVIDIA GPU
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: Time budget
+      placeholder: e.g. 3 GPU-hours
