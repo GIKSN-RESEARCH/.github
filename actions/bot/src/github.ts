@@ -121,6 +121,82 @@ export class GitHubApi implements GitHub {
     }
     throw new Error("Commit comparison exceeds the validation limit");
   }
+  async queuedSourceCommits(
+    baseBranch: string,
+    baseSha: string,
+    groupSha: string,
+    headRef: unknown,
+  ) {
+    const prefix = "gh-readonly-queue/" + baseBranch + "/pr-";
+    const ref = typeof headRef === "string" ? headRef.replace(/^refs\/heads\//, "") : "";
+    const match = ref.startsWith(prefix)
+      ? /^(\d+)-([0-9a-f]{40})$/.exec(ref.slice(prefix.length))
+      : null;
+    if (!match || match[2] !== baseSha || !Number.isSafeInteger(Number(match[1]))) {
+      throw new Error("Unrecognized single-PR merge group ref or base SHA");
+    }
+    const number = Number(match[1]);
+    // GitHub's single-parent squash has the queue identity. Resolve its source on the
+    // active queue entry and validate the original immutable commits instead.
+    const { repository } = await this.api.graphql<{
+      repository: {
+        pullRequest: {
+          state: string;
+          number: number;
+          headRefOid: string;
+          baseRefName: string;
+          author: { __typename: string } | null;
+          mergeQueueEntry: {
+            position: number;
+            baseCommit: { oid: string } | null;
+            headCommit: {
+              oid: string;
+              parents: { totalCount: number; nodes: { oid: string }[] };
+            } | null;
+          } | null;
+        } | null;
+      } | null;
+    }>(
+      `query QueuedSource($owner: String!, $name: String!, $number: Int!) {
+      repository(owner: $owner, name: $name) {
+        pullRequest(number: $number) {
+          number state headRefOid baseRefName author { __typename }
+          mergeQueueEntry {
+            position baseCommit { oid }
+            headCommit { oid parents(first: 1) { totalCount nodes { oid } } }
+          }
+        }
+      }
+    }`,
+      { owner: this.owner, name: this.repo, number },
+    );
+    const pull = repository?.pullRequest;
+    const entry = pull?.mergeQueueEntry;
+    if (
+      !pull ||
+      pull.state !== "OPEN" ||
+      pull.number !== number ||
+      pull.baseRefName !== baseBranch ||
+      !/^[a-f0-9]{40}$/.test(pull.headRefOid) ||
+      entry?.position !== 1 ||
+      entry.baseCommit?.oid !== baseSha ||
+      entry.headCommit?.oid !== groupSha ||
+      entry.headCommit.parents.totalCount !== 1 ||
+      entry.headCommit.parents.nodes[0]?.oid !== baseSha
+    ) {
+      throw new Error("Merge group does not match an active single-PR squash queue entry");
+    }
+    const commits = await this.compareCommits(baseSha, pull.headRefOid);
+    if (!commits.length || commits.at(-1)?.sha !== pull.headRefOid) {
+      throw new Error("Source commit comparison did not reach the queued PR head");
+    }
+    return {
+      commits,
+      isBot: pull.author?.__typename === "Bot",
+      number: pull.number,
+      head: pull.headRefOid,
+    };
+  }
   async changedFiles(context: Context): Promise<ChangedFile[]> {
     if (context.pr) {
       const files = await this.api.paginate(this.api.pulls.listFiles, {
