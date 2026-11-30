@@ -29,7 +29,19 @@ The sandbox also exercised the writer kill switch and caught a missing permissio
 
 The central foundation merged in [PR #2](https://github.com/GIKSN-RESEARCH/.github/pull/2). Its initial read-only rollout verified the assigned-issue check against an actual central PR. [Failure](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46430208192), [recovery](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46430349432)
 
-The central production writer now checks assigned-issue links and maintains contributor guidance on live pull requests. The [central writer rollout](https://github.com/GIKSN-RESEARCH/.github/pull/4), [inference callers](https://github.com/GIKSN-RESEARCH/inference/pull/11) and [ThinkGraph callers](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/15) track deployment. Record production control read-backs, label receipts and actual merge-group results on the [rollout issue](https://github.com/GIKSN-RESEARCH/.github/issues/3).
+The central writer rollout and the two Rust caller PRs deployed the shared workflows, each with a repository-scoped token. [Central deployment](https://github.com/GIKSN-RESEARCH/.github/pull/4), [inference deployment](https://github.com/GIKSN-RESEARCH/inference/pull/11), [ThinkGraph deployment](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/15)
+
+The central policy rejected a signed PR that omitted its assigned issue. Restoring the issue link on the same source commit passed. The bot updated the same comment in place. [Failure](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46438723160/job/141917797147), [recovery](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46438818858/job/141918123713), [guidance](https://github.com/GIKSN-RESEARCH/.github/pull/11#issuecomment-7281347196).
+
+| Repository | Production acceptance |
+| --- | --- |
+| `.github` | DCO and RFP checks exercised on disposable drafts. [Failure](https://github.com/GIKSN-RESEARCH/.github/pull/12), [recovery](https://github.com/GIKSN-RESEARCH/.github/pull/13), [protected rollout PR](https://github.com/GIKSN-RESEARCH/.github/pull/11) |
+| `inference` | DCO, GPU evidence and RFP checks exercised on disposable drafts. [Failure](https://github.com/GIKSN-RESEARCH/inference/pull/17), [recovery](https://github.com/GIKSN-RESEARCH/inference/pull/18), [protected merge](https://github.com/GIKSN-RESEARCH/inference/pull/15), [queue validation](https://github.com/GIKSN-RESEARCH/inference/actions/runs/46439926810) |
+| `ThinkGraph` | DCO and RFP checks exercised on disposable drafts. [Failure](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/21), [recovery](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/22), [protected merge](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/19), [queue validation](https://github.com/GIKSN-RESEARCH/ThinkGraph/actions/runs/46439989407) |
+
+The effective rules on each default branch matched the reviewed definitions. Their eleven required checks use GitHub Actions integration 15368. The research repositories also retain their existing classic protection. Each repository ran a label-definition sync with its own token. The sandbox exercised deletion and restoration, and the production read-backs verified canonical definitions and preserved pre-existing label assignments.
+
+The [rollout tracker](https://github.com/GIKSN-RESEARCH/.github/issues/3) records the final queue runs and repository read-backs. Organization-wide 2FA enforcement is reserved for the owner.
 
 ## Deferred verification
 
