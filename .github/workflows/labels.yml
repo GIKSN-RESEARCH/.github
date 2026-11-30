@@ -1,0 +1,17 @@
+name: governance-labels
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+jobs:
+  labels:
+    uses: ./.github/workflows/reusable-labels.yml
+    with:
+      bot-ref: ${{ github.sha }}
+      dry-run: true
+    secrets:
+      GIKSN_BOT_APP_PRIVATE_KEY: ${{ secrets.GIKSN_BOT_APP_PRIVATE_KEY }}

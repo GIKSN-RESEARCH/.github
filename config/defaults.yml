@@ -1,0 +1,56 @@
+version: 1
+enabled: true
+dry_run: true
+profile: rust
+timezone: Asia/Kolkata
+identity:
+  mode: actions-token
+maintainers:
+  source: config
+  logins: [SiddharthManjul]
+  include_repo_admins: true
+  team: maintainers
+claims:
+  claimable_labels: [help wanted, good first issue]
+  first_timer_label: good first issue
+  blocked_label: blocked
+  max_open_per_user: 2
+  warn_after_days: 7
+  release_after_days: 10
+sla:
+  triage_working_days: 3
+  first_response_working_days: 3
+  rereview_working_days: 2
+  rfc_fcp_days: 7
+stale_prs:
+  warn_after_days: 10
+  close_after_days: 14
+policy:
+  require_linked_issue: true
+  exempt_label: small-fix
+  testing_heading: How it was tested
+  gpu_heading: GPU results
+  gpu_paths: []
+  gpu_exempt_paths: ["**/*.md"]
+  max_mutations_per_run: 50
+  maintainer_issue_exemption: all
+unsafe:
+  allowed_crates: []
+areas: {}
+welcome:
+  enabled: true
+digest:
+  enabled: true
+  discussion_category: Announcements
+  day: friday
+time:
+  holidays: []
+  claims: calendar
+  stale_prs: calendar
+  fcp: calendar
+  key_rotation: calendar
+validation:
+  max_file_bytes: 20971520
+  template_prefixes:
+    [research/notes/0000-template.md, research/experiments/0000-template/, rfcs/0000-template.md]
+bootstrap: []

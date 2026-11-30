@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "repos":
+    [
+      {
+        "name": ".github",
+        "profile": "automation",
+        "required_checks":
+          [
+            "format",
+            "typecheck",
+            "bot-test",
+            "config",
+            "bundle",
+            "workflow-security",
+            "dependency-audit",
+            "validation / research",
+            "validation / dco",
+            "metadata / title",
+            "metadata / policy",
+          ],
+        "discussions": true,
+      },
+      {
+        "name": "inference",
+        "profile": "rust",
+        "required_checks":
+          [
+            "fmt",
+            "clippy",
+            "test",
+            "docs",
+            "msrv",
+            "deny",
+            "validation / unsafe-scope",
+            "validation / research",
+            "validation / dco",
+            "metadata / title",
+            "metadata / policy",
+          ],
+        "discussions": true,
+      },
+      {
+        "name": "ThinkGraph",
+        "profile": "rust",
+        "required_checks":
+          [
+            "fmt",
+            "clippy",
+            "test",
+            "docs",
+            "msrv",
+            "deny",
+            "validation / unsafe-scope",
+            "validation / research",
+            "validation / dco",
+            "metadata / title",
+            "metadata / policy",
+          ],
+        "discussions": true,
+      },
+      {
+        "name": "bot-sandbox",
+        "profile": "rust",
+        "required_checks":
+          [
+            "fmt",
+            "clippy",
+            "test",
+            "docs",
+            "msrv",
+            "deny",
+            "validation / unsafe-scope",
+            "validation / research",
+            "validation / dco",
+            "metadata / title",
+            "metadata / policy",
+          ],
+        "discussions": true,
+      },
+    ],
+  "expected_settings":
+    {
+      "allow_squash_merge": true,
+      "allow_merge_commit": false,
+      "allow_rebase_merge": false,
+      "delete_branch_on_merge": true,
+      "allow_auto_merge": false,
+      "web_commit_signoff_required": true,
+      "has_wiki": false,
+      "secret_scanning": "enabled",
+      "secret_scanning_push_protection": "enabled",
+      "private_vulnerability_reporting": true,
+      "default_workflow_permissions": "read",
+    },
+  "expected_rulesets": ["integrity", "review", "release-tags"],
+}

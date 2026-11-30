@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": ".giksn-build",
+    "rootDir": "."
+  },
+  "include": ["actions/bot/src/**/*.ts", "config/*.schema.json", "config/schema.json"]
+}

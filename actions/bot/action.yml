@@ -1,0 +1,36 @@
+name: GIKSN governance
+description: Validate contribution policy and maintain approved label definitions
+inputs:
+  task:
+    description: dco, research, unsafe-scope, metadata, labels or config-check
+    required: true
+  token:
+    description: Repository workflow token
+    required: true
+  central-ref:
+    description: Immutable central config and action revision
+    required: true
+  repo-disabled:
+    description: Value of the GIKSN_BOT_DISABLED repository variable
+    default: "false"
+  dry-run:
+    description: Force mutations to be logged without execution
+    default: "false"
+  app-id:
+    description: Optional App identity, unused in forced interim mode
+    default: ""
+  app-private-key:
+    description: Optional App private key, never logged
+    default: ""
+outputs:
+  dco:
+    description: DCO validation result
+  title:
+    description: Title validation result
+  policy:
+    description: Contribution policy result
+  summary:
+    description: Human-readable findings
+runs:
+  using: node24
+  main: dist/index.js

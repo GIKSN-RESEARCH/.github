@@ -1,0 +1,99 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "repos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "profile": {
+            "enum": ["rust", "automation"]
+          },
+          "required_checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "discussions": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": ["name", "profile", "required_checks", "discussions"]
+      }
+    },
+    "expected_settings": {
+      "type": "object",
+      "properties": {
+        "allow_squash_merge": {
+          "type": "boolean"
+        },
+        "allow_merge_commit": {
+          "type": "boolean"
+        },
+        "allow_rebase_merge": {
+          "type": "boolean"
+        },
+        "delete_branch_on_merge": {
+          "type": "boolean"
+        },
+        "allow_auto_merge": {
+          "type": "boolean"
+        },
+        "web_commit_signoff_required": {
+          "type": "boolean"
+        },
+        "has_wiki": {
+          "type": "boolean"
+        },
+        "private_vulnerability_reporting": {
+          "type": "boolean"
+        },
+        "secret_scanning": {
+          "const": "enabled"
+        },
+        "secret_scanning_push_protection": {
+          "const": "enabled"
+        },
+        "default_workflow_permissions": {
+          "const": "read"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "allow_squash_merge",
+        "allow_merge_commit",
+        "allow_rebase_merge",
+        "delete_branch_on_merge",
+        "allow_auto_merge",
+        "web_commit_signoff_required",
+        "has_wiki",
+        "private_vulnerability_reporting",
+        "secret_scanning",
+        "secret_scanning_push_protection",
+        "default_workflow_permissions"
+      ]
+    },
+    "expected_rulesets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["version", "repos", "expected_settings", "expected_rulesets"]
+}
