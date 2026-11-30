@@ -2,7 +2,7 @@
 
 This is the contribution policy for every Open Build AI repository. Each repository adds its own `CONTRIBUTING.md` with its layout and commands.
 
-This is the shared policy. Phase 1 adds validation workflows. Required status settings and rulesets still need the maintainer rollout in [the runbook](docs/governance/phase-1-runbook.md). Claims, review dashboards, reminders and releases remain manual until their later phases ship.
+This shared policy describes the required contribution checks. The [phase report](docs/governance/phase-1-report.md) records their deployment. Claims, review dashboards, reminders and releases remain manual until their later phases ship.
 
 ## Four kinds of contribution
 
@@ -103,7 +103,7 @@ Forgot? See the DCO finding for the commit. Use `git rebase --signoff main` in a
 
 Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in the work, as defined in the Apache-2.0 licence, shall be dual licensed as MIT OR Apache-2.0, without any additional terms or conditions.
 
-## Enforcement after rollout
+## Enforcement
 
 | Rule | Enforced by |
 | --- | --- |
@@ -126,7 +126,7 @@ Unless you explicitly state otherwise, any contribution you intentionally submit
 
 Working-day targets count Monday to Friday in Asia/Kolkata, excluding configured holidays. Claim deadlines, stale pull request deadlines, FCPs and key rotation use calendar days. A ready pull request gets a first response target of 3 working days. A response to an update has a target of 2 working days. A maintainer will remind an author 10 calendar days after requesting changes and may close after 14 days. A pull request waiting on a maintainer is never closed by that rule.
 
-The `small-fix` label exempts only the linked-issue rule. Maintainers in Rust repositories are exempt from that rule. The central automation repository has only a named author, branch, path and expiry scoped bootstrap exception. Sign-off, testing and GPU evidence checks still apply. Maintainers apply labels to issues and pull requests. Automation can manage label definitions only.
+The `small-fix` label exempts only the linked-issue rule. Maintainers in inference and ThinkGraph are exempt from that rule. The central automation repository and the sandbox require maintainers to link an assigned issue. Sign-off, testing and GPU evidence checks still apply. Maintainers apply labels to issues and pull requests. Automation can manage label definitions only.
 
 ## Talking
 
