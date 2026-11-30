@@ -1,0 +1,40 @@
+{
+  "name": "@giksn-research/governance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json && ncc build .giksn-build/actions/bot/src/main.js -o actions/bot/dist --minify --license licenses.txt",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "check:config": "node --import tsx scripts/check-config.ts",
+    "format": "prettier --write actions/bot/src actions/bot/test config scripts package.json tsconfig.json .github/workflows",
+    "format:check": "prettier --check actions/bot/src actions/bot/test config scripts package.json tsconfig.json .github/workflows"
+  },
+  "dependencies": {
+    "@actions/core": "3.0.1",
+    "@octokit/auth-app": "8.3.1",
+    "@octokit/plugin-retry": "8.1.1",
+    "@octokit/plugin-throttling": "11.0.5",
+    "@octokit/rest": "22.0.1",
+    "ajv": "8.20.0",
+    "marked": "18.3.0",
+    "picomatch": "4.0.7",
+    "smol-toml": "1.9.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/picomatch": "4.0.3",
+    "@vercel/ncc": "0.45.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

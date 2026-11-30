@@ -1,0 +1,74 @@
+name: reusable-metadata
+on:
+  workflow_call:
+    inputs:
+      bot-ref:
+        required: true
+        type: string
+      dry-run:
+        type: boolean
+        default: true
+    secrets:
+      GIKSN_BOT_APP_PRIVATE_KEY:
+        required: false
+permissions: {}
+jobs:
+  assessment:
+    if: github.event_name != 'merge_group'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
+    concurrency:
+      group: giksn-metadata-${{ github.repository }}
+      cancel-in-progress: false
+    outputs:
+      title: ${{ steps.bot.outputs.title }}
+      policy: ${{ steps.bot.outputs.policy }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: GIKSN-RESEARCH/.github
+          ref: ${{ inputs.bot-ref }}
+          path: .giksn-central
+          persist-credentials: false
+      - id: bot
+        uses: ./.giksn-central/actions/bot
+        with:
+          task: metadata
+          central-ref: ${{ inputs.bot-ref }}
+          token: ${{ github.token }}
+          repo-disabled: ${{ vars.GIKSN_BOT_DISABLED || 'false' }}
+          dry-run: ${{ inputs.dry-run }}
+          app-id: ${{ vars.GIKSN_BOT_APP_ID }}
+          app-private-key: ${{ secrets.GIKSN_BOT_APP_PRIVATE_KEY }}
+  title:
+    name: title
+    needs: assessment
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - if: github.event_name == 'merge_group'
+        run: echo 'PR metadata was checked before queue admission.'
+      - if: github.event_name != 'merge_group'
+        env:
+          RESULT: ${{ needs.assessment.outputs.title }}
+        run: test "$RESULT" = success
+  policy:
+    name: policy
+    needs: assessment
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - if: github.event_name == 'merge_group'
+        run: echo 'PR metadata was checked before queue admission.'
+      - if: github.event_name != 'merge_group'
+        env:
+          RESULT: ${{ needs.assessment.outputs.policy }}
+        run: test "$RESULT" = success

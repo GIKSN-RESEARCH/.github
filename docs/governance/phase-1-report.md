@@ -1,0 +1,40 @@
+# Phase 1 foundation report
+
+Status: implementation prepared for review, rollout incomplete. Phase 2 is not started.
+
+## Delivered in the proposed PRs
+
+- Central TypeScript action with strict config validation, workflow-token and future App identity adapters, live maintainer resolution and a committed ncc bundle
+- Required DCO, Conventional Commit title, linked-issue/testing/GPU policy, research and unsafe-scope checks
+- Owned sticky guidance, guarded label-definition sync and one owned label-drift issue per repository
+- Read-only PR and merge-group checks with separate trusted-base metadata workflows, explicit permissions and immutable third-party pins
+- Individual CODEOWNERS, automation and Rust profiles, canonical unapplied rulesets and a manual rollout runbook
+- Rust 1.85.0 MSRV declarations, unsafe-code restrictions, the unsafe-documentation lint and cargo-deny policy in both research repositories
+- Public synthetic sandbox, with CPU-only fixtures and matching validation callers
+- Shared contributor and maintainer policies in the central repository, with ThinkGraph's earlier policy work preserved and rollout claims corrected
+
+## Local evidence
+
+104 unit and API-adapter tests passed. They include S4 missing or wrongly assigned issue, S5 sign-off and bot-identity spoofing, S6 GPU paths and renames, S13 RFC decision consistency, S14 drift and definition restoration, S21 forced interim mode, S16 disabled/dry-run guards and S19 duplicate-comment delivery. API tests cover pagination, incomplete comparisons, missing files versus permission failures and truncated trees. App credentials are mocked in adapter tests and remain unused in live workflows.
+
+Type checking, formatting, config checks and a clean bundle comparison passed locally. The pinned zizmor 1.33.1 scan found no high-severity findings after a narrow reviewed exception for the trusted-base `pull_request_target` trigger. That exception does not permit checkout or execution of PR code in a writer job. Runtime inputs are never interpolated into shell source.
+
+Both research workspaces passed formatting, Clippy, CPU tests, documentation with warnings denied, Rust 1.85.0 and cargo-deny. Their crates remain scaffolds with zero implementation tests. Passing their CPU commands is not evidence that the planned engines or runtime work. Sandbox tests exercise only synthetic fixture functions.
+
+## Live acceptance
+
+Live PR checks and final commit SHAs will be linked here after CI. S7 requires maintainer-applied sandbox protection. Live S4/S5/S6/S13 require sandbox PRs after the foundation merges. Live sticky guidance and S14 require a reviewed dry-run opt-in. S21 must be rechecked on live writer runs. These are pending, not passes. Applicable production scenarios follow successful sandbox gates.
+
+The audit PR was merged and the public sandbox was initialized. No production settings, rulesets, label definitions, issue-label assignments, App or team were changed by this implementation work. New sandbox default labels are GitHub defaults. The root sandbox README was initialized before protection so a base branch exists for its foundation PR.
+
+## Deviations and deferred gates
+
+- Minimal C7 and the label-definition portion of C15 moved into Phase 1 as accepted. Broader drift remains Phase 3
+- The initial central metadata workflow has no trusted-base implementation until its first merge. Its bootstrap PR cannot demonstrate new target-trigger checks. Record that limit and verify them on a follow-up PR before enforcing them
+- Workspace unsafe code is `forbid` rather than `deny` to prevent crate attributes from weakening the rule. Only the explicitly allowed GPU crate manifests opt out of workspace lint inheritance
+- Tag creation is org-admin-only in the prepared Phase 1 ruleset. A workflow-token bypass has not been proved. Phase 4 must prove it in the sandbox or record a Track B blocker
+- Extra label definitions are reported and preserved for manual review. The bot never deletes definitions or changes issue/PR label assignments
+- The metrics writer exception is accepted for Phase 4 but not implemented or granted now
+- The original system v2 and Phase 0 snapshot stay unchanged. The accepted decision record amends their ambiguities and uses the canonical ThinkGraph name
+
+See the [rollout runbook](phase-1-runbook.md) for maintainer actions and the evidence gate. Do not mark Phase 1 complete or start Phase 2 until those steps pass.

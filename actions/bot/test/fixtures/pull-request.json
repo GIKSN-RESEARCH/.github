@@ -1,0 +1,10 @@
+{
+  "number": 101,
+  "author": { "login": "alice", "type": "User" },
+  "body": "## How it was tested\nRan the fixture suite and checked the output.\n\nRefs #1",
+  "title": "docs: explain the test fixture",
+  "base": { "ref": "main", "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+  "head": { "ref": "alice/fixture", "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+  "labels": [],
+  "draft": false
+}

@@ -1,0 +1,67 @@
+name: reusable-validation
+on:
+  workflow_call:
+    inputs:
+      bot-ref:
+        required: true
+        type: string
+      profile:
+        type: string
+        default: rust
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+jobs:
+  dco:
+    name: dco
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: GIKSN-RESEARCH/.github
+          ref: ${{ inputs.bot-ref }}
+          path: .giksn-central
+          persist-credentials: false
+      - id: bot
+        uses: ./.giksn-central/actions/bot
+        with:
+          task: dco
+          central-ref: ${{ inputs.bot-ref }}
+          token: ${{ github.token }}
+  research:
+    name: research
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: GIKSN-RESEARCH/.github
+          ref: ${{ inputs.bot-ref }}
+          path: .giksn-central
+          persist-credentials: false
+      - id: bot
+        uses: ./.giksn-central/actions/bot
+        with:
+          task: research
+          central-ref: ${{ inputs.bot-ref }}
+          token: ${{ github.token }}
+  unsafe-scope:
+    name: unsafe-scope
+    if: inputs.profile == 'rust'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: GIKSN-RESEARCH/.github
+          ref: ${{ inputs.bot-ref }}
+          path: .giksn-central
+          persist-credentials: false
+      - id: bot
+        uses: ./.giksn-central/actions/bot
+        with:
+          task: unsafe-scope
+          central-ref: ${{ inputs.bot-ref }}
+          token: ${{ github.token }}

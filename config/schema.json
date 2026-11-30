@@ -1,0 +1,361 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "profile": {
+      "enum": ["rust", "automation"]
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": ["auto", "actions-token"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["mode"]
+    },
+    "maintainers": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": ["config", "team"]
+        },
+        "logins": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "include_repo_admins": {
+          "type": "boolean"
+        },
+        "team": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": ["source", "logins", "include_repo_admins", "team"]
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "claimable_labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "first_timer_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocked_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_open_per_user": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "warn_after_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "release_after_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "claimable_labels",
+        "first_timer_label",
+        "blocked_label",
+        "max_open_per_user",
+        "warn_after_days",
+        "release_after_days"
+      ]
+    },
+    "sla": {
+      "type": "object",
+      "properties": {
+        "triage_working_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "first_response_working_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "rereview_working_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "rfc_fcp_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "triage_working_days",
+        "first_response_working_days",
+        "rereview_working_days",
+        "rfc_fcp_days"
+      ]
+    },
+    "stale_prs": {
+      "type": "object",
+      "properties": {
+        "warn_after_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "close_after_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        }
+      },
+      "additionalProperties": false,
+      "required": ["warn_after_days", "close_after_days"]
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "require_linked_issue": {
+          "type": "boolean"
+        },
+        "exempt_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "testing_heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gpu_heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gpu_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "gpu_exempt_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "max_mutations_per_run": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "maintainer_issue_exemption": {
+          "enum": ["all", "bootstrap"]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "require_linked_issue",
+        "exempt_label",
+        "testing_heading",
+        "gpu_heading",
+        "gpu_paths",
+        "gpu_exempt_paths",
+        "max_mutations_per_run",
+        "maintainer_issue_exemption"
+      ]
+    },
+    "unsafe": {
+      "type": "object",
+      "properties": {
+        "allowed_crates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false,
+      "required": ["allowed_crates"]
+    },
+    "areas": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      }
+    },
+    "welcome": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["enabled"]
+    },
+    "digest": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "discussion_category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day": {
+          "enum": ["friday"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["enabled", "discussion_category", "day"]
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "holidays": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "uniqueItems": true
+        },
+        "claims": {
+          "const": "calendar"
+        },
+        "stale_prs": {
+          "const": "calendar"
+        },
+        "fcp": {
+          "const": "calendar"
+        },
+        "key_rotation": {
+          "const": "calendar"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["holidays", "claims", "stale_prs", "fcp", "key_rotation"]
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "max_file_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 20971520
+        },
+        "template_prefixes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false,
+      "required": ["max_file_bytes", "template_prefixes"]
+    },
+    "bootstrap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expires_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": ["author", "branch", "expires_at", "paths", "reason"]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "enabled",
+    "dry_run",
+    "profile",
+    "timezone",
+    "identity",
+    "maintainers",
+    "claims",
+    "sla",
+    "stale_prs",
+    "policy",
+    "unsafe",
+    "areas",
+    "welcome",
+    "digest",
+    "time",
+    "validation",
+    "bootstrap"
+  ],
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

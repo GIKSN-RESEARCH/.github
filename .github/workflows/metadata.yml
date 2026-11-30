@@ -1,0 +1,29 @@
+name: governance-metadata
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] Trusted base workflow checks out only central base SHA.
+    types:
+      [
+        opened,
+        reopened,
+        edited,
+        synchronize,
+        ready_for_review,
+        labeled,
+        unlabeled,
+        assigned,
+        unassigned,
+      ]
+  merge_group:
+    types: [checks_requested]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+jobs:
+  metadata:
+    uses: ./.github/workflows/reusable-metadata.yml
+    with:
+      bot-ref: ${{ github.event.pull_request.base.sha || github.sha }}
+      dry-run: true
+    secrets:
+      GIKSN_BOT_APP_PRIVATE_KEY: ${{ secrets.GIKSN_BOT_APP_PRIVATE_KEY }}
