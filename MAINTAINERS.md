@@ -100,8 +100,13 @@ Target merge rules, enforced after the maintainer applies and verifies the rules
 - Every change reaches `main` through a pull request. Nobody, including admins, can push to `main` directly, force-push it or delete it.
 - Every required check must pass. Nobody can bypass checks.
 - Squash merge only. The pull request title becomes the commit message.
-- Contributor pull requests need approval from a code owner, given after the last push. All review threads must be resolved.
-- **While there is only one maintainer,** the lead maintainer can merge their own pull requests without a second approval. This goes through the ruleset's audited pull-request bypass, so each one is logged. Checks still apply. **When a second maintainer joins, this bypass is removed** and every pull request needs approval from someone other than its author.
+- While there is one maintainer, every pull request can enter the squash merge queue with zero formal approvals. CODEOWNERS routes reviews. Resolve every review thread and wait for the required checks to pass. Neither the integrity rule nor the review rule has a bypass actor.
+
+### When a second maintainer joins
+
+1. Add the second maintainer to the maintainer list and CODEOWNERS. Verify they can approve changes for the relevant paths.
+2. In the same governance PR, copy `config/ruleset-templates/review-second-maintainer.json` to `config/rulesets/review.json` and set `config/review-mode.json` to `{"mode":"independent"}`. The template requires one code owner approval, dismisses stale reviews and requires approval of the latest push by another reviewer. Run `npm run check:config`.
+3. After the PR merges, update the existing repository-level `review` ruleset by ID, starting with the sandbox. Read it back and check that a fresh PR waits for the second maintainer's approval. Then repeat for each managed production repository. Keep the integrity ruleset active throughout.
 
 ## Triage
 
