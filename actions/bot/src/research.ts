@@ -5,9 +5,11 @@ import type { MaintainerResolver } from "./maintainers.js";
 import { section } from "./checks.js";
 
 export function designDigest(source: string): string {
-  const normalized = source
-    .replace(/^\s*-\s*(?:Status|Decision):.*$/gim, "")
-    .replace(/\r\n/g, "\n");
+  const text = source.replace(/\r\n/g, "\n");
+  const boundary = text.search(/^##[ \t]/m);
+  const header = boundary < 0 ? text : text.slice(0, boundary);
+  const body = boundary < 0 ? "" : text.slice(boundary);
+  const normalized = header.replace(/^[ \t]*-[ \t]*(?:Status|Decision):.*$/gim, "") + body;
   return createHash("sha256").update(normalized).digest("hex");
 }
 function hasHeading(source: string, heading: string): boolean {
@@ -39,9 +41,11 @@ function needHeadings(
   }
 }
 function field(source: string, name: string): string {
-  return (
-    new RegExp("^[ \\t]*-[ \\t]*" + name + ":[ \\t]*(.*)$", "mi").exec(source)?.[1]?.trim() ?? ""
-  );
+  const header = source.split(/^##[ \t]/m)[0]?.replace(/<!--[\s\S]*?-->/g, "") ?? "";
+  const values = [
+    ...header.matchAll(new RegExp("^[ \\t]*-[ \\t]*" + name + ":[ \\t]*(.*)$", "gmi")),
+  ];
+  return values.length === 1 ? (values[0]?.[1]?.trim() ?? "") : "";
 }
 interface Decision {
   status: string;
@@ -191,13 +195,13 @@ export async function researchCheck(
             );
             const end = Date.parse(d.fcp_ends_at);
             const earliest = fcp
-              ? Date.parse(fcp.createdAt) + config.sla.rfc_fcp_days * 86_400_000
+              ? Date.parse(fcp.updatedAt ?? fcp.createdAt) + config.sla.rfc_fcp_days * 86_400_000
               : Infinity;
             const elapsed =
               fcp &&
               (await maintainers.isMaintainer(fcp.author.login)) &&
               end >= earliest &&
-              Date.parse(comment.createdAt) >= end &&
+              Date.parse(comment.updatedAt ?? comment.createdAt) >= end &&
               end <= now.getTime();
             if (
               d.status === status &&

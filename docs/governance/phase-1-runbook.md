@@ -4,7 +4,7 @@ Status: prepared for review. Canonical configuration is not live protection. Pha
 
 ## Order
 
-1. Review the accepted decisions, central action source, committed bundle and PR checks. Merge the central foundation PR after its read-only checks pass. The first central PR introduces workflows that do not exist on its base. Its new `pull_request_target` metadata checks cannot run until that workflow is merged. Record this bootstrap limitation. Do not claim a missing check passed.
+1. Review the accepted decisions, central action source, committed bundle and PR checks. Merge the central foundation PR after its read-only checks pass. The first central PR introduces workflows that do not exist on its base. Its new `pull_request_target` metadata checks cannot run until that workflow is merged. The same initial-base limitation applies to new metadata callers in the other repositories. Record this bootstrap limitation. Do not claim a missing check passed.
 2. Re-pin the managed caller PRs to the final reviewed central commit after merge. A squash merge produces a different SHA from the source branch. The branch commit is sufficient for pre-merge read-only CI but the rollout must use the merged commit. Re-run checks after any pin change.
 3. Merge the sandbox foundation PR. It contains synthetic fixtures only. Leave the two production caller PRs open until sandbox validation passes.
 4. Back up live settings, classic branch protection, rulesets, labels and Actions settings. Confirm that every desired check exists and comes from GitHub Actions. Use the observed check-run names, including any reusable-workflow prefix, in canonical rulesets. Confirm a check belongs to integration ID 15368 by reading the check run's `app.id`.
@@ -75,7 +75,7 @@ Phase 1 validates RFC decisions but does not implement command handlers. A maint
 <!-- giksn:rfc-decision {"status":"Accepted","reason":"Reason matching the RFC Decision line","design_sha256":"SHA256_OF_DESIGN","fcp_ends_at":"2026-12-08T12:00:00Z","fcp_comment_id":123} -->
 ```
 
-Compute the digest from the exact RFC text with the exported `designDigest` function in `actions/bot/src/research.ts`. Status and Decision metadata lines are excluded. The validator checks the comment's live maintainer authority, the referenced maintainer `/fcp` comment, at least seven days elapsed, decision comment timing and content digest. Later command automation must write this same contract and link the human decision command. Changes to a design after acceptance invalidate the record.
+Compute the digest from the exact RFC text with the exported `designDigest` function in `actions/bot/src/research.ts`. Status and Decision metadata lines are excluded. The validator checks the comment's live maintainer authority, the referenced maintainer `/fcp` comment, at least seven days since its last edit, decision comment timing and content digest. Later command automation must write this same contract and link the human decision command. Changes to a design after acceptance invalidate the record.
 
 ## Recovery
 

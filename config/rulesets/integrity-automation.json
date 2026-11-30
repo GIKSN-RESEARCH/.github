@@ -55,19 +55,19 @@
             "integration_id": 15368
           },
           {
-            "context": "research",
+            "context": "validation / research",
             "integration_id": 15368
           },
           {
-            "context": "dco",
+            "context": "validation / dco",
             "integration_id": 15368
           },
           {
-            "context": "title",
+            "context": "metadata / title",
             "integration_id": 15368
           },
           {
-            "context": "policy",
+            "context": "metadata / policy",
             "integration_id": 15368
           }
         ]

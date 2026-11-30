@@ -103,6 +103,7 @@ export interface Comment {
   body: string;
   author: Actor;
   createdAt: string;
+  updatedAt?: string;
 }
 export interface Issue {
   number: number;

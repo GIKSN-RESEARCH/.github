@@ -204,6 +204,7 @@ export class GitHubApi implements GitHub {
       body: c.body ?? "",
       author: requiredActor(c.user),
       createdAt: c.created_at,
+      updatedAt: c.updated_at,
     }));
   }
   async openIssues(): Promise<Issue[]> {

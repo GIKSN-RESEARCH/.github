@@ -41,7 +41,13 @@ for (const file of readdirSync("config/rulesets")) {
   const rule = JSON.parse(readFileSync("config/rulesets/" + file, "utf8")) as {
     name: string;
     enforcement: string;
-    rules: { type: string }[];
+    rules: {
+      type: string;
+      parameters?: {
+        required_status_checks?: { context: string; integration_id: number }[];
+        strict_required_status_checks_policy?: boolean;
+      };
+    }[];
     bypass_actors: { actor_type: string; bypass_mode: string }[];
   };
   if (
@@ -52,6 +58,28 @@ for (const file of readdirSync("config/rulesets")) {
     throw new Error("Invalid canonical ruleset " + file);
   if (rule.name === "integrity" && rule.bypass_actors.length)
     throw new Error("Integrity cannot have bypass actors");
+  if (rule.name === "integrity") {
+    const profile = file.replace("integrity-", "").replace(".json", "");
+    const expected = repos.find((r) => r.profile === profile)?.required_checks;
+    const checks = rule.rules.find((r) => r.type === "required_status_checks")?.parameters;
+    if (
+      !expected ||
+      JSON.stringify(checks?.required_status_checks?.map((c) => c.context)) !==
+        JSON.stringify(expected) ||
+      checks?.required_status_checks?.some((c) => c.integration_id !== 15368) ||
+      checks?.strict_required_status_checks_policy !== true
+    )
+      throw new Error("Integrity checks must match the profile and GitHub Actions source");
+    for (const required of [
+      "pull_request",
+      "merge_queue",
+      "required_linear_history",
+      "non_fast_forward",
+      "deletion",
+    ])
+      if (!rule.rules.some((r) => r.type === required))
+        throw new Error("Missing integrity rule: " + required);
+  }
   if (rule.name === "review" && rule.bypass_actors.some((a) => a.bypass_mode !== "pull_request"))
     throw new Error("Review bypass must be PR-only");
 }

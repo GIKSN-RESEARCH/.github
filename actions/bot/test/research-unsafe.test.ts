@@ -136,6 +136,9 @@ describe("research validation", () => {
     api.commentList.find((c) => c.id === 2)!.createdAt = "2026-11-27T00:00:00Z";
     expect((await check()).findings.map((f) => f.code)).toContain("rfc-record");
     api.commentList.find((c) => c.id === 2)!.createdAt = "2026-11-21T00:00:00Z";
+    api.commentList.find((c) => c.id === 2)!.updatedAt = "2026-11-27T00:00:00Z";
+    expect((await check()).findings.map((f) => f.code)).toContain("rfc-record");
+    delete api.commentList.find((c) => c.id === 2)!.updatedAt;
     api.files.set(path, source.replace("The contract.", "A different contract."));
     expect((await check()).findings.map((f) => f.code)).toContain("rfc-record");
   });
@@ -259,7 +262,10 @@ describe("unsafe scope", () => {
     const api = new FakeGitHub(),
       c = config(),
       ctx = context();
-    api.files.set("Cargo.toml", '[workspace.lints.rust]\nunsafe_code = "forbid"\n');
+    api.files.set(
+      "Cargo.toml",
+      '[workspace.lints.rust]\nunsafe_code = "forbid"\n[workspace.lints.clippy]\nundocumented_unsafe_blocks = "deny"\n',
+    );
     api.files.set("crates/core/Cargo.toml", "[lints]\nworkspace = true\n");
     expect((await unsafeCheck(api, c, ctx, [])).findings).toEqual([]);
     api.files.set("crates/core/Cargo.toml", '[lints.rust]\nunsafe_code = "allow"\n');
@@ -269,4 +275,45 @@ describe("unsafe scope", () => {
       "workspace-unsafe",
     );
   });
+});
+
+it("refuses manifest suppression in an allowed unsafe crate", async () => {
+  const api = new FakeGitHub(),
+    c = config(),
+    ctx = context();
+  c.unsafe.allowed_crates = ["kernels"];
+  api.files.set(
+    "Cargo.toml",
+    '[workspace.lints.rust]\nunsafe_code = "forbid"\n[workspace.lints.clippy]\nundocumented_unsafe_blocks = "deny"\n',
+  );
+  api.files.set(
+    "crates/kernels/Cargo.toml",
+    '[lints.rust]\nunsafe_code = "allow"\n[lints.clippy]\nundocumented_unsafe_blocks = "allow"\n',
+  );
+  expect((await unsafeCheck(api, c, ctx, [])).findings.map((f) => f.code)).toContain(
+    "crate-unsafe-comments",
+  );
+});
+
+it("binds status-like and decision-like design bullets to the digest", () => {
+  const first = rfc().replace("The contract.", "- Decision: contract one");
+  const second = first.replace("contract one", "contract two");
+  expect(designDigest(first)).not.toBe(designDigest(second));
+});
+
+it("refuses duplicate RFC status metadata", async () => {
+  const api = new FakeGitHub(),
+    c = config(),
+    ctx = context();
+  api.files.set(
+    "rfcs/0001-fixture.md",
+    rfc().replace("- Status: Draft", "- Status: Draft\n- Status: Accepted"),
+  );
+  expect(
+    (
+      await researchCheck(api, new MaintainerResolver(api, c, "actions-token"), c, ctx, [
+        { filename: "rfcs/0001-fixture.md", status: "added" },
+      ])
+    ).findings.map((f) => f.code),
+  ).toContain("rfc-status");
 });

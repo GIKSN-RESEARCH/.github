@@ -80,6 +80,9 @@ function record(value: unknown): Record<string, unknown> {
 function rustLint(manifest: unknown): unknown {
   return record(record(record(manifest).lints).rust).unsafe_code;
 }
+function documentedUnsafeLint(manifest: unknown): unknown {
+  return record(record(record(manifest).lints).clippy).undocumented_unsafe_blocks;
+}
 function level(value: unknown): unknown {
   return typeof value === "string" ? value : record(value).level;
 }
@@ -127,17 +130,31 @@ export async function unsafeCheck(
         code: "workspace-unsafe",
         message: "Workspace unsafe_code must be forbid so crate attributes cannot override it.",
       });
+    if (!["deny", "forbid"].includes(String(level(documentedUnsafeLint(workspace)))))
+      findings.push({
+        code: "workspace-unsafe-comments",
+        message: "Workspace clippy::undocumented_unsafe_blocks must be deny or forbid.",
+      });
     const tree = await github.tree(context.headSha);
     for (const path of tree.filter((p) => /^crates\/[^/]+\/Cargo\.toml$/.test(p))) {
       const name = path.split("/")[1];
-      if (name && config.unsafe.allowed_crates.includes(name)) continue;
+      const allowed = Boolean(name && config.unsafe.allowed_crates.includes(name));
       const content = await github.file(path, context.headSha, config.validation.max_file_bytes);
       if (content === null) throw new Error("Crate manifest could not be read");
       const value = parse(content);
-      if (record(value.lints).workspace !== true && level(rustLint(value)) !== "forbid")
+      if (!allowed && record(value.lints).workspace !== true && level(rustLint(value)) !== "forbid")
         findings.push({
           code: "crate-unsafe",
           message: path + ": inherit workspace lints or explicitly forbid unsafe code.",
+        });
+      if (
+        record(value.lints).workspace !== true &&
+        !["deny", "forbid"].includes(String(level(documentedUnsafeLint(value))))
+      )
+        findings.push({
+          code: "crate-unsafe-comments",
+          message:
+            path + ": inherit workspace lints or deny undocumented unsafe blocks explicitly.",
         });
     }
   }
