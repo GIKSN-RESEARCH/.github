@@ -28,3 +28,7 @@ The lead maintainer accepted all five Phase 0 recommendations in the conversatio
 | F12 | App/team adapters are unit tested and disabled. Project sync, cross-repo dashboards and other Track B components remain future construction |
 
 No settings, rulesets or live label definitions are changed by this decision record. The maintainer applies them using the rollout runbook. Audit PR #1 was merged after these decisions were accepted.
+
+## Live rollout amendment
+
+The maintainer delegated repository settings and rulesets for the sandbox first, then the three production repositories after sandbox acceptance. With a single GitHub account available, the maintainer also approved testing the assigned-issue requirement on a real maintainer-authored sandbox PR. The sandbox disables its maintainer issue exemption and must demonstrate both rejection and recovery in the same bot-owned comment. Production repositories retain their configured policies. Independent fork-author behavior remains a future test when a second account participates.
