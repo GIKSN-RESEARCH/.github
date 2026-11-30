@@ -6,6 +6,10 @@ Closes #
 
 ## How it was tested
 
+## GPU results
+
+<!-- For changes to GPU paths, describe the hardware and paste the test output here. -->
+
 ## Checklist
 
 - [ ] The title follows Conventional Commits
