@@ -91,3 +91,81 @@ describe("GitHub API integration contract", () => {
     expect(requests.every((r) => !/\/issues\/\d+\/labels/.test(r.url))).toBe(true);
   });
 });
+
+describe("single-PR squash queue DCO", () => {
+  const base = "a".repeat(40),
+    group = "b".repeat(40),
+    head = "c".repeat(40);
+  const ref = "refs/heads/gh-readonly-queue/main/pr-10-" + base;
+  function fixture() {
+    return {
+      number: 10,
+      state: "OPEN",
+      headRefOid: head,
+      baseRefName: "main",
+      author: { __typename: "User" },
+      mergeQueueEntry: {
+        position: 1,
+        baseCommit: { oid: base },
+        headCommit: {
+          oid: group,
+          parents: { totalCount: 1, nodes: [{ oid: base }] },
+        },
+      },
+    };
+  }
+  it.each([true, false])("checks the actual source commits, signed=%s", async (signed) => {
+    const calls: string[] = [];
+    const port = api((url, method, body) => {
+      calls.push(url);
+      if (url.endsWith("/graphql")) {
+        expect(method).toBe("POST");
+        expect(JSON.parse(body).variables).toEqual({
+          owner: "GIKSN-RESEARCH",
+          name: "bot-sandbox",
+          number: 10,
+        });
+        return response({ data: { repository: { pullRequest: fixture() } } });
+      }
+      expect(url).toContain(base + "..." + head);
+      const c = commit(head);
+      if (!signed) c.commit.message = "unsigned source";
+      return response({ commits: [c], total_commits: 1 });
+    });
+    const source = await port.queuedSourceCommits("main", base, group, ref);
+    const { dcoCheck } = await import("../src/checks.js");
+    expect(dcoCheck(source.commits, source.isBot).findings.length).toBe(signed ? 0 : 1);
+    expect(calls).toHaveLength(2);
+  });
+  it.each(["absent", "head", "base", "position", "branch", "parents", "empty", "changed"])(
+    "fails closed for %s mapping",
+    async (problem) => {
+      const pr = fixture();
+      if (problem === "head") pr.mergeQueueEntry.headCommit.oid = head;
+      if (problem === "base") pr.mergeQueueEntry.baseCommit.oid = head;
+      if (problem === "position") pr.mergeQueueEntry.position = 2;
+      if (problem === "parents") pr.mergeQueueEntry.headCommit.parents.totalCount = 2;
+      if (problem === "branch") pr.baseRefName = "other";
+      const port = api((url) =>
+        url.endsWith("/graphql")
+          ? response({ data: { repository: { pullRequest: problem === "absent" ? null : pr } } })
+          : response({
+              commits: problem === "empty" ? [] : [commit(group)],
+              total_commits: problem === "empty" ? 0 : 1,
+            }),
+      );
+      await expect(port.queuedSourceCommits("main", base, group, ref)).rejects.toThrow();
+    },
+  );
+  it("rejects an untrusted ref or incorrect suffix without any API lookup", async () => {
+    const port = api(() => {
+      throw new Error("unexpected lookup");
+    });
+    await expect(
+      port.queuedSourceCommits("main", base, group, "refs/heads/feature/pr-10-" + base),
+    ).rejects.toThrow("ref");
+    await expect(
+      port.queuedSourceCommits("main", base, group, ref.replace(base, head)),
+    ).rejects.toThrow("ref");
+  });
+});
