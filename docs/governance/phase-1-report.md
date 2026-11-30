@@ -50,3 +50,7 @@ The audit PR was merged and the public sandbox was initialized. No production se
 - The original system v2 and Phase 0 snapshot stay unchanged. The accepted decision record amends their ambiguities and uses the canonical ThinkGraph name
 
 See the [rollout runbook](phase-1-runbook.md) for maintainer actions and the evidence gate. Do not mark Phase 1 complete or start Phase 2 until those steps pass.
+
+## Rollout evidence
+
+The central foundation merged in [PR #2](https://github.com/GIKSN-RESEARCH/.github/pull/2) at `27bc6670b88ec5bafe1e2d62c53eeb072c6ed480`. The three caller PRs pin that merged revision. The first production metadata check on this report will use the workflow from the default branch. [Rollout issue](https://github.com/GIKSN-RESEARCH/.github/issues/3)
