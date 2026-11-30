@@ -11,7 +11,7 @@ This is the shared policy. Phase 1 adds validation workflows. Required status se
 | Research note | `research/notes/` | An issue using the research note form | It answers its question, every claim is sourced and it is approved |
 | Experiment | `research/experiments/` | An issue using the experiment form | Someone else could rerun it from what is in the folder. Negative results are merged too |
 | Request for Proposal (RFP) | `rfps/` | An issue using the RFP form, then a pull request adding the RFP | The comment period has closed and the decision is written at the top |
-| Code | `crates/` | An issue | All checks pass and a code owner has approved it |
+| Code | `crates/` | An issue | All checks pass and the maintainer queues it for merge |
 
 ## The workflow
 
@@ -46,9 +46,9 @@ Exception: a maintainer can exempt a trivial fix (a typo, a broken link) from th
 
 ### 4. Review
 
-A code owner reviews every pull request. Expect a first response within 3 working days of it being ready. The maintainer tracks that target manually until the Phase 3 dashboard is deployed.
+CODEOWNERS routes review requests. While the project has one maintainer, the merge queue accepts pull requests after required checks pass and review conversations are resolved. GitHub requires zero formal approvals. Expect a first response within 3 working days of it being ready. The maintainer tracks that target manually until the Phase 3 dashboard is deployed.
 
-Reply to review comments, push fixes as new commits (don't force-push during review) and re-request review when you're done. Approvals are dismissed when new commits arrive.
+Reply to review comments, push fixes as new commits (don't force-push during review) and re-request review when you're done.
 
 If you go 14 days without responding to a review, a maintainer may close the pull request. You can reopen it when you're back.
 
@@ -116,7 +116,7 @@ Unless you explicitly state otherwise, any contribution you intentionally submit
 | Dependency licences, advisories and sources | `deny` check (required) |
 | Unsafe code only where allowed, always documented | `unsafe-scope` check and the `undocumented_unsafe_blocks` lint (required) |
 | Research note, experiment and RFP format | `research` check (required) |
-| Code owner approval | Branch ruleset and CODEOWNERS |
+| Formal approvals | Zero during solo maintenance. After a second maintainer joins, the review ruleset requires one independent code owner approval after the last push |
 | No direct or force pushes to `main` | Branch ruleset, no exceptions |
 | Claim rules and expiry | Maintainer now, command and sweep automation in Phase 2 |
 | Maintainer response time | Maintainer now, dashboard in Phase 3 |
