@@ -59,7 +59,7 @@ Record the PR, run URL, event, head SHA, expected result and actual result for e
 | S5 | Test-account PR containing an unsigned commit. Expect read-only `dco` failure and guidance from the target workflow. Publish corrected signed-off history on a new branch, without force pushing shared history. Expect DCO success |
 | S6 | Test-account PR changes `crates/kernels/` without `## GPU results`. Expect `policy` failure. Add honest hardware and execution evidence or have a maintainer perform the GPU validation. Hosted CI never runs GPU code |
 | S7 | In the sandbox only, try a signed-off disposable commit directly to `main` with the org admin identity. Expect a ruleset rejection. Retain the rejection, base SHA and ruleset read-back. If it succeeds, stop rollout and repair protection |
-| S13 | PR adds a numbered RFC marked Accepted with no Decision line. Expect `research` failure. A Draft with required sections should pass. A final decision must also match the trusted record and elapsed FCP |
+| S13 | PR adds a numbered RFP marked Accepted with no Decision line. Expect `research` failure. A Draft with required sections should pass. A final decision must also match the trusted record and elapsed FCP |
 | S14 | Apply a harmless synthetic label to a sandbox issue, note its assignment then remove a different unused canonical label definition manually. Run sync. Expect one owned drift issue and restoration. Re-run to resolve that same issue. Verify the issue's applied labels were unchanged |
 | S21 | No App variable or secret exists and config forces `actions-token`. Run all Phase 1 checks and writers. Expect interim identity with no App authentication error. App/team adapters are covered by unit tests only |
 | S16/S19 | With the kill switch set, verify no write occurs. Restore it then re-run the same event. Verify one comment and no duplicate drift issue. These additional Phase 1 guard checks do not complete all Phase 2 scenarios |
@@ -67,15 +67,15 @@ Record the PR, run URL, event, head SHA, expected result and actual result for e
 
 Required `title` and `policy` queue jobs report success without invoking a writer. DCO, research and unsafe scope validate the queued tree with read-only credentials. Verify all configured check contexts on the actual merge-group SHA.
 
-## RFC decision records until commands ship
+## RFP decision records until commands ship
 
-Phase 1 validates RFC decisions but does not implement command handlers. A maintainer may post `/fcp` as a human process record and announce the seven-day comment period manually. After seven calendar days, record a normal maintainer comment containing this hidden marker and an explanation. Replace all fixture values, including the real FCP comment ID and the design digest.
+Phase 1 validates RFP decisions but does not implement command handlers. A maintainer may post `/fcp` as a human process record and announce the seven-day comment period manually. After seven calendar days, record a normal maintainer comment containing this hidden marker and an explanation. Replace all fixture values, including the real FCP comment ID and the design digest.
 
 ```text
-<!-- giksn:rfc-decision {"status":"Accepted","reason":"Reason matching the RFC Decision line","design_sha256":"SHA256_OF_DESIGN","fcp_ends_at":"2026-12-08T12:00:00Z","fcp_comment_id":123} -->
+<!-- giksn:rfp-decision {"status":"Accepted","reason":"Reason matching the RFP Decision line","design_sha256":"SHA256_OF_DESIGN","fcp_ends_at":"2026-12-08T12:00:00Z","fcp_comment_id":123} -->
 ```
 
-Compute the digest from the exact RFC text with the exported `designDigest` function in `actions/bot/src/research.ts`. Status and Decision metadata lines are excluded. The validator checks the comment's live maintainer authority, the referenced maintainer `/fcp` comment, at least seven days since its last edit, decision comment timing and content digest. Later command automation must write this same contract and link the human decision command. Changes to a design after acceptance invalidate the record.
+Compute the digest from the exact RFP text with the exported `designDigest` function in `actions/bot/src/research.ts`. Status and Decision metadata lines are excluded. The validator checks the comment's live maintainer authority, the referenced maintainer `/fcp` comment, at least seven days since its last edit, decision comment timing and content digest. Later command automation must write this same contract and link the human decision command. Changes to a design after acceptance invalidate the record.
 
 ## Recovery
 
