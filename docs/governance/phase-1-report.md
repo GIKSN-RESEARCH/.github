@@ -53,4 +53,6 @@ See the [rollout runbook](phase-1-runbook.md) for maintainer actions and the evi
 
 ## Rollout evidence
 
-The central foundation merged in [PR #2](https://github.com/GIKSN-RESEARCH/.github/pull/2) at `27bc6670b88ec5bafe1e2d62c53eeb072c6ed480`. The three caller PRs pin that merged revision. The first production metadata check on this report will use the workflow from the default branch. [Rollout issue](https://github.com/GIKSN-RESEARCH/.github/issues/3)
+The central foundation merged in [PR #2](https://github.com/GIKSN-RESEARCH/.github/pull/2) at `27bc6670b88ec5bafe1e2d62c53eeb072c6ed480`. The three caller PRs pin that merged revision. The production metadata workflow rejected a missing issue link and passed when the author restored the assigned issue. Comment writes were in dry run for this test. [Failure](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46430208192) and [recovery](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46430349432). [Rollout issue](https://github.com/GIKSN-RESEARCH/.github/issues/3)
+
+The [sandbox foundation](https://github.com/GIKSN-RESEARCH/bot-sandbox/pull/1) and [sandbox writer opt-in](https://github.com/GIKSN-RESEARCH/bot-sandbox/pull/2) merged. A [dry-run label preview](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46430193212) left the label snapshot intact. All 11 required contexts were observed on the opt-in PR.
