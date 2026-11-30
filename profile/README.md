@@ -53,7 +53,7 @@ Research issues are open now. Building starts once ThinkGraph's core is in place
 
 ```mermaid
 flowchart LR
-  A[Design paper] --> B[RFC]
+  A[Design paper] --> B[RFP]
   B --> C[Research and experiments]
   C --> D[Code]
   D --> E[Write-up]
@@ -76,7 +76,7 @@ There are four ways to contribute:
 | --- | --- |
 | Research note | A sourced write-up that answers a question we need answered before building |
 | Experiment | A measurement anyone can rerun: script, raw results and environment |
-| RFC | A design proposal, discussed in the open and decided in writing |
+| RFP | A design proposal, discussed in the open and decided in writing |
 | Code | An implementation of an accepted design, with tests |
 
 To get started:
