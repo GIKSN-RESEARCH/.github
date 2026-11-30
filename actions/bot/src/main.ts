@@ -83,7 +83,7 @@ async function run(): Promise<void> {
     owner,
     repo,
     undefined,
-    task === "metadata" || task === "labels",
+    task === "metadata" ? "pull_requests" : task === "labels" ? "issues" : "none",
   );
   core.setSecret(identity.token);
   const github = new GitHubApi(client(identity.token), owner, repo);

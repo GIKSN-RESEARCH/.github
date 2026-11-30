@@ -93,27 +93,30 @@ describe("identity and maintainer resolution", () => {
     expect(id.mode).toBe("actions-token");
     expect(mint).not.toHaveBeenCalled();
   });
-  it("App mode requests a repo-scoped, least-privilege token", async () => {
-    const c = config();
-    c.identity.mode = "auto";
-    const mint = vi.fn().mockResolvedValue({ token: "fixture-installation", slug: "giksn-bot" });
-    const id = await resolveIdentity(
-      c,
-      { workflowToken: "fixture-token", appId: "1", privateKey: "fixture-key" },
-      "GIKSN-RESEARCH",
-      "bot-sandbox",
-      mint,
-      true,
-    );
-    expect(id.mode).toBe("app");
-    expect(id.botLogin).toBe("giksn-bot[bot]");
-    expect(mint.mock.calls[0]?.[4]).toEqual({
-      contents: "read",
-      metadata: "read",
-      pull_requests: "read",
-      issues: "write",
-    });
-  });
+  it.each(["issues", "pull_requests", "none"] as const)(
+    "App mode scopes its repository token to %s",
+    async (writeTarget) => {
+      const c = config();
+      c.identity.mode = "auto";
+      const mint = vi.fn().mockResolvedValue({ token: "fixture-installation", slug: "giksn-bot" });
+      const id = await resolveIdentity(
+        c,
+        { workflowToken: "fixture-token", appId: "1", privateKey: "fixture-key" },
+        "GIKSN-RESEARCH",
+        "bot-sandbox",
+        mint,
+        writeTarget,
+      );
+      expect(id.mode).toBe("app");
+      expect(id.botLogin).toBe("giksn-bot[bot]");
+      expect(mint.mock.calls[0]?.[4]).toEqual({
+        contents: "read",
+        metadata: "read",
+        pull_requests: writeTarget === "pull_requests" ? "write" : "read",
+        issues: writeTarget === "issues" ? "write" : "read",
+      });
+    },
+  );
   it("does not silently downgrade an invalid configured App", async () => {
     const c = config();
     c.identity.mode = "auto";
