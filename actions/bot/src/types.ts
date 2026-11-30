@@ -23,7 +23,7 @@ export interface Config {
     triage_working_days: number;
     first_response_working_days: number;
     rereview_working_days: number;
-    rfc_fcp_days: number;
+    rfp_fcp_days: number;
   };
   stale_prs: { warn_after_days: number; close_after_days: number };
   policy: {

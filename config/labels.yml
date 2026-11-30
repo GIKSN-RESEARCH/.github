@@ -27,9 +27,9 @@
       },
       { "name": "help wanted", "color": "008672", "description": "Open for anyone to claim" },
       {
-        "name": "needs-rfc",
+        "name": "needs-rfp",
         "color": "d93f0b",
-        "description": "Needs an accepted RFC before code",
+        "description": "Needs an accepted RFP before code",
       },
       {
         "name": "needs-triage",
@@ -38,7 +38,7 @@
       },
       { "name": "no-gpu-needed", "color": "c2e0c6", "description": "Can be done on any machine" },
       { "name": "research", "color": "1d76db", "description": "Research note" },
-      { "name": "rfc", "color": "5319e7", "description": "Design proposal" },
+      { "name": "rfp", "color": "5319e7", "description": "Request for Proposal (RFP)" },
       {
         "name": "small-fix",
         "color": "ededed",

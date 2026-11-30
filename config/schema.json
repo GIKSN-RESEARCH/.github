@@ -115,7 +115,7 @@
           "minimum": 1,
           "maximum": 3650
         },
-        "rfc_fcp_days": {
+        "rfp_fcp_days": {
           "type": "integer",
           "minimum": 1,
           "maximum": 3650
@@ -126,7 +126,7 @@
         "triage_working_days",
         "first_response_working_days",
         "rereview_working_days",
-        "rfc_fcp_days"
+        "rfp_fcp_days"
       ]
     },
     "stale_prs": {

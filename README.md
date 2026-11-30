@@ -27,4 +27,4 @@ npm run check:bundle
 npm audit --omit=dev --audit-level=high
 ```
 
-Build changes with `npm run build` and commit `actions/bot/dist/` alongside the source. The [accepted decisions](docs/governance/decisions-2026-11-30.md) amend the preserved v2 system baseline.
+Build changes with `npm run build` and commit `actions/bot/dist/` alongside the source. The [active governance specification](docs/governance/system-v3.md) identifies the current proposal convention and accepted rollout decisions.

@@ -57,7 +57,7 @@ interface Decision {
   command_comment_id?: number;
 }
 function decision(body: string): Decision | null {
-  const value = /<!-- giksn:rfc-decision (\{[^\r\n]*\}) -->/.exec(body)?.[1];
+  const value = /<!-- giksn:rfp-decision (\{[^\r\n]*\}) -->/.exec(body)?.[1];
   if (!value) return null;
   try {
     const d: unknown = JSON.parse(value);
@@ -92,8 +92,15 @@ export async function researchCheck(
   const paths = new Set((await github.tree(context.headSha)).filter((p) => !isTemplate(p, config)));
   for (const file of changed) {
     const path = file.filename;
+    if (path.startsWith("rfcs/")) {
+      findings.push({
+        code: "proposal-location",
+        message: path + ": move this proposal to rfps/ and use the RFP template.",
+      });
+      continue;
+    }
     if (
-      (/^research\/notes\/[^/]+\.md$/.test(path) || /^rfcs\/[^/]+\.md$/.test(path)) &&
+      (/^research\/notes\/[^/]+\.md$/.test(path) || /^rfps\/[^/]+\.md$/.test(path)) &&
       !path.endsWith("/README.md") &&
       !/\/\d{4}-[^/]+\.md$/.test(path)
     ) {
@@ -126,9 +133,9 @@ export async function researchCheck(
       );
       if (!/https?:\/\/|\[[^\]]+\]\([^)]+\)/.test(section(source, "Sources")))
         findings.push({ code: "sources", message: path + " needs source links." });
-    } else if (/^rfcs\/\d{4}-[^/]+\.md$/.test(path)) {
+    } else if (/^rfps\/\d{4}-[^/]+\.md$/.test(path)) {
       const source = await github.file(path, context.headSha, config.validation.max_file_bytes);
-      if (source === null) throw new Error("RFC could not be read");
+      if (source === null) throw new Error("RFP could not be read");
       needHeadings(
         source,
         [
@@ -145,11 +152,11 @@ export async function researchCheck(
       );
       const status = field(source, "Status");
       if (!["Draft", "Final comment period", "Accepted", "Rejected"].includes(status))
-        findings.push({ code: "rfc-status", message: path + " needs one valid RFC status." });
+        findings.push({ code: "rfp-status", message: path + " needs one valid RFP status." });
       if (["Accepted", "Rejected"].includes(status)) {
         const reason = field(source, "Decision");
         if (!reason || /\(filled in|placeholder/i.test(reason))
-          findings.push({ code: "rfc-decision", message: path + " needs a recorded Decision." });
+          findings.push({ code: "rfp-decision", message: path + " needs a recorded Decision." });
         const related = context.pr ? [context.pr.number] : [];
         if (!context.pr) {
           const discussion = field(source, "Discussion");
@@ -195,7 +202,7 @@ export async function researchCheck(
             );
             const end = Date.parse(d.fcp_ends_at);
             const earliest = fcp
-              ? Date.parse(fcp.updatedAt ?? fcp.createdAt) + config.sla.rfc_fcp_days * 86_400_000
+              ? Date.parse(fcp.updatedAt ?? fcp.createdAt) + config.sla.rfp_fcp_days * 86_400_000
               : Infinity;
             const elapsed =
               fcp &&
@@ -216,7 +223,7 @@ export async function researchCheck(
         }
         if (!matched)
           findings.push({
-            code: "rfc-record",
+            code: "rfp-record",
             message:
               path +
               " needs a matching trusted decision record for this design after the final comment period.",
