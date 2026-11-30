@@ -13,3 +13,9 @@ The current proposal process uses **Request for Proposal (RFP)** throughout GIKS
 | Trusted decision marker | `giksn:rfp-decision` |
 
 Use these names for new workflows, check messages, dashboards and release notes. RFPs follow the lifecycle in the [shared contribution policy](../../CONTRIBUTING.md#rfps). A renamed draft keeps its number, author, discussion link and status. When renaming existing label definitions, edit the definitions in place so assignments and issue numbers carry forward.
+
+## Formal approvals during solo maintenance
+
+For `.github`, `inference`, `ThinkGraph` and `bot-sandbox`, the active `review` ruleset requires zero approving reviews while there is one maintainer. Code owner approval and approval of the latest push are disabled. Both branch rulesets have empty bypass lists. Required checks, the squash merge queue, linear history, resolved conversations and protection against deleting or force-pushing the default branch continue to apply. This revises the review policy in the v2 design.
+
+When a second maintainer joins, activate the [independent review template](../../config/ruleset-templates/review-second-maintainer.json) with the procedure in the [maintainer guide](../../MAINTAINERS.md#when-a-second-maintainer-joins).

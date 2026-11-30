@@ -1,3 +1,4 @@
+import { checkReviewRuleset } from "./review-policy.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { Ajv } from "ajv";
 import { checkedConfig, mergeConfig, yamlObject } from "../actions/bot/src/config.js";
@@ -80,7 +81,12 @@ for (const file of readdirSync("config/rulesets")) {
       if (!rule.rules.some((r) => r.type === required))
         throw new Error("Missing integrity rule: " + required);
   }
-  if (rule.name === "review" && rule.bypass_actors.some((a) => a.bypass_mode !== "pull_request"))
-    throw new Error("Review bypass must be PR-only");
 }
+const reviewMode = JSON.parse(readFileSync("config/review-mode.json", "utf8")).mode;
+if (reviewMode !== "solo" && reviewMode !== "independent") throw new Error("Unknown review mode");
+checkReviewRuleset(JSON.parse(readFileSync("config/rulesets/review.json", "utf8")), reviewMode);
+checkReviewRuleset(
+  JSON.parse(readFileSync("config/ruleset-templates/review-second-maintainer.json", "utf8")),
+  "independent",
+);
 console.log("Config schemas, profiles, label definitions and canonical rulesets are valid.");
