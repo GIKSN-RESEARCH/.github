@@ -102,10 +102,19 @@ async function run(): Promise<void> {
   if (["metadata", "dco", "research", "unsafe-scope"].includes(task) && !pr && !group)
     throw new Error("Validation task needs a PR or merge group");
   if (task === "metadata" || task === "dco") {
-    const commits = pr
-      ? await github.pullCommits(pr.number)
-      : await github.compareCommits(baseSha, headSha);
-    results.push(dcoCheck(commits, pr?.author.type === "Bot"));
+    if (pr) {
+      results.push(dcoCheck(await github.pullCommits(pr.number), pr.author.type === "Bot"));
+    } else {
+      if (eventName !== "merge_group" || !group) throw new Error("Expected a GitHub merge group");
+      const source = await github.queuedSourceCommits(
+        repository.defaultBranch,
+        baseSha,
+        headSha,
+        group.head_ref,
+      );
+      core.info("Checking DCO on source PR #" + source.number + " at " + source.head);
+      results.push(dcoCheck(source.commits, source.isBot));
+    }
   }
   if (task === "metadata") {
     if (!pr) throw new Error("Metadata task needs a PR");
