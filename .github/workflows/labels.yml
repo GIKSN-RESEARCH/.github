@@ -1,6 +1,14 @@
 name: governance-labels
 on:
   workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply label definitions (preview by default)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [config/labels.yml, .github/workflows/labels.yml, .github/giksn.yml]
   schedule:
     - cron: "17 4 * * 1"
 permissions:
@@ -12,6 +20,6 @@ jobs:
     uses: ./.github/workflows/reusable-labels.yml
     with:
       bot-ref: ${{ github.sha }}
-      dry-run: true
+      dry-run: ${{ github.event_name == 'workflow_dispatch' && !inputs.apply }}
     secrets:
       GIKSN_BOT_APP_PRIVATE_KEY: ${{ secrets.GIKSN_BOT_APP_PRIVATE_KEY }}

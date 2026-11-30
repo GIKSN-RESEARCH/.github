@@ -1,13 +1,9 @@
 version: 1
+dry_run: false
 profile: automation
 policy:
   maintainer_issue_exemption: bootstrap
-bootstrap:
-  - author: SiddharthManjul
-    branch: feat/governance-foundation
-    expires_at: "2026-12-14T23:59:59+05:30"
-    reason: Maintainer-approved Phase 1 foundation
-    paths: [actions/bot/**, config/**, scripts/**, .github/**, docs/governance/**, profile/**, package.json, package-lock.json, tsconfig.json, tsconfig.build.json, .gitignore, .prettierrc.json, README.md, CONTRIBUTING.md, MAINTAINERS.md, PULL_REQUEST_TEMPLATE.md, LICENSE-MIT, LICENSE-APACHE]
+bootstrap: []
 areas:
   bot: [actions/bot/**]
   config: [config/**]

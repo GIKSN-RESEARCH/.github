@@ -1,52 +1,36 @@
-# Phase 1 foundation report
+# Phase 1 foundation and rollout evidence
 
-Status: implementation prepared for review, rollout incomplete. Phase 2 is not started.
+The shared foundation runs in `.github`. Repository callers pin a reviewed central commit. This report records the sandbox acceptance and the production rollout separately.
 
-## Delivered in the proposed PRs
+## What ships
 
-- Central TypeScript action with strict config validation, workflow-token and future App identity adapters, live maintainer resolution and a committed ncc bundle
-- Required DCO, Conventional Commit title, linked-issue/testing/GPU policy, research and unsafe-scope checks
-- Owned sticky guidance, guarded label-definition sync and one owned label-drift issue per repository
-- Read-only PR and merge-group checks with separate trusted-base metadata workflows, explicit permissions and immutable third-party pins
-- Individual CODEOWNERS, automation and Rust profiles, canonical unapplied rulesets and a manual rollout runbook
-- Rust 1.85.0 MSRV declarations, unsafe-code restrictions, the unsafe-documentation lint and cargo-deny policy in both research repositories
-- Public synthetic sandbox, with CPU-only fixtures and matching validation callers
-- Shared contributor and maintainer policies in the central repository, with ThinkGraph's earlier policy work preserved and rollout claims corrected
+- The central action checks DCO, the PR title, assigned issues, testing and GPU evidence, RFP decisions and unsafe Rust changes. For Rust repositories, CI also checks formatting, Clippy, CPU tests, documentation, Rust 1.85.0 and dependency policy. The research crates are scaffolds.
+- Trusted-base metadata can update one guidance comment per PR. Label sync restores canonical definitions, preserves extra definitions and tracks drift in one issue per repository. Both use repository-scoped workflow credentials during this phase.
+- The integrity rules require a PR, resolved review threads, eleven checks from GitHub Actions and a squash merge queue. The solo-maintainer review policy requires zero approvals, including on contributor PRs. CODEOWNERS continues to request review. When a second maintainer joins, restore independent review on all four repositories and verify it with a queued PR. [Solo policy and restoration templates](https://github.com/GIKSN-RESEARCH/.github/pull/7)
+- The proposal workflow uses RFP (Request for Proposal), numbered files in `rfps/` and the labels `rfp` and `needs-rfp`. The original research proposals moved with their history. The terminology migration preserved the IDs of existing labels and their assignments. [Central policy](https://github.com/GIKSN-RESEARCH/.github/pull/6), [inference migration](https://github.com/GIKSN-RESEARCH/inference/pull/12), [ThinkGraph migration](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/16)
 
-## Pull requests
+## Sandbox acceptance
 
-| Repository | Pull request |
+| Scenario | Evidence |
 | --- | --- |
-| `.github` | [Foundation #2](https://github.com/GIKSN-RESEARCH/.github/pull/2) |
-| `inference` | [Callers #11](https://github.com/GIKSN-RESEARCH/inference/pull/11) |
-| `ThinkGraph` | [Callers #15](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/15) |
-| `bot-sandbox` | [Synthetic foundation #1](https://github.com/GIKSN-RESEARCH/bot-sandbox/pull/1) |
+| S4 — missing assigned issue | With the sandbox maintainer subject to the contributor rule, metadata rejected the missing link. Linking the assigned issue on the same commit passed and resolved the same guidance comment. [Failure](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46432901176), [recovery](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46433191751), [comment](https://github.com/GIKSN-RESEARCH/bot-sandbox/pull/14#issuecomment-7280532100) |
+| S5 — unsigned source commit | DCO rejected the unsigned commit, the bot provided the repair, and a signed replacement passed. [Failure](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46431037959/job/141890566994), [guidance](https://github.com/GIKSN-RESEARCH/bot-sandbox/pull/8#issuecomment-7280399303), [recovery](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46432379831/job/141895247511) |
+| S6 — missing GPU evidence | The bot identified the kernel change and missing GPU results. Removing the synthetic kernel change cleared the finding. [Guidance](https://github.com/GIKSN-RESEARCH/bot-sandbox/pull/4#issuecomment-7280375088), [recovery](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46432275676/job/141895023739) |
+| S7 — direct push | GitHub rejected a signed direct push by the org admin. The rejection was repeated after switching the review policy to solo mode. [Rule insight](https://github.com/GIKSN-RESEARCH/bot-sandbox/rules/insights/5457493086) |
+| S13 — missing RFP decision | The deployed workflow rejected an Accepted RFP without a Decision and passed the repaired Draft on the same PR. [Failure](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46438089102/job/141915398084), [recovery](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46438243757/job/141915946262) |
+| S14 — label drift | Sync restored a deleted, unused canonical definition. A repeat run cleared the entry in the same drift issue. The human-applied label on the test issue survived both runs. [Restoration](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46430819778), [replay](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46430876010), [drift issue](https://github.com/GIKSN-RESEARCH/bot-sandbox/issues/5) |
+| S21 — workflow-token mode | Read-only checks, metadata and label writes ran with the GitHub Actions repository token. [Validation](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46432278539), [metadata](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46432275676), [label writer](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46430819778) |
 
-## Local evidence
+The first queue attempt exposed a DCO failure on GitHub’s temporary squash commit. The repaired check resolves the source PR from the queue and validates the original contributor commits. All eleven required checks passed on the queued revision, and GitHub merged that exact revision. The RFP label sync also passed and preserved label IDs. [DCO repair](https://github.com/GIKSN-RESEARCH/.github/pull/8), [queued PR](https://github.com/GIKSN-RESEARCH/bot-sandbox/pull/16), [queue validation](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46437507957), [label sync](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46438098403)
 
-107 unit and API-adapter tests passed. They include S4 missing or wrongly assigned issue, S5 sign-off and bot-identity spoofing, S6 GPU paths and renames, S13 RFC decision consistency, S14 drift and definition restoration, S21 forced interim mode, S16 disabled/dry-run guards and S19 duplicate-comment delivery. API tests cover pagination, incomplete comparisons, missing files versus permission failures and truncated trees. App credentials are mocked in adapter tests and remain unused in live workflows.
+The sandbox also exercised the writer kill switch and caught a missing permission for guidance comments. The repair grants PR write access to trusted metadata while keeping contribution validation read-only. [Kill switch](https://github.com/GIKSN-RESEARCH/bot-sandbox/actions/runs/46431496786), [permission fix](https://github.com/GIKSN-RESEARCH/.github/pull/5)
 
-Type checking, formatting, config checks and a clean bundle comparison passed locally. The pinned zizmor 1.33.1 scan found no high-severity findings after a narrow reviewed exception for the trusted-base `pull_request_target` trigger. That exception does not permit checkout or execution of PR code in a writer job. Runtime inputs are never interpolated into shell source.
+## Production rollout
 
-Both research workspaces passed formatting, Clippy, CPU tests, documentation with warnings denied, Rust 1.85.0 and cargo-deny. Their crates remain scaffolds with zero implementation tests. Passing their CPU commands is not evidence that the planned engines or runtime work. Sandbox tests exercise only synthetic fixture functions.
+The central foundation merged in [PR #2](https://github.com/GIKSN-RESEARCH/.github/pull/2). Its initial read-only rollout verified the assigned-issue check against an actual central PR. [Failure](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46430208192), [recovery](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46430349432)
 
-A follow-up review added tests for manifest-level unsafe-lint suppression, duplicate RFC status metadata and design bullets that resemble metadata. FCP timing uses the start comment's last edit time so editing an old comment cannot backdate the period.
+The [central writer rollout](https://github.com/GIKSN-RESEARCH/.github/pull/4), [inference callers](https://github.com/GIKSN-RESEARCH/inference/pull/11) and [ThinkGraph callers](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/15) track deployment. Record production control read-backs, label receipts and actual merge-group results on the [rollout issue](https://github.com/GIKSN-RESEARCH/.github/issues/3).
 
-## Live acceptance
+## Deferred verification
 
-The first central commit `05d56bc49349ac4f71ad9029ab8cd5f0eb21b14c` passed [central CI](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46420244521) and [read-only validation](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46420244865). The Rust-only unsafe job is intentionally skipped for the automation profile. These runs confirmed that reused job contexts include their caller prefix, for example `validation / dco`, and originate from GitHub Actions integration ID 15368. The canonical rule files now use those names. Final PR checks must be green after the last pin or source change. These read-only runs do not complete the live mutation and protection scenarios. S7 requires maintainer-applied sandbox protection. Live S4/S5/S6/S13 require sandbox PRs after the foundation merges. Live sticky guidance and S14 require a reviewed dry-run opt-in. S21 must be rechecked on live writer runs. These are pending, not passes. Applicable production scenarios follow successful sandbox gates.
-
-The audit PR was merged and the public sandbox was initialized. No production settings, rulesets, label definitions, issue-label assignments, App or team were changed by this implementation work. New sandbox default labels are GitHub defaults. The root sandbox README was initialized before protection so a base branch exists for its foundation PR.
-
-## Deviations and deferred gates
-
-- The static C23 workflow scan was brought forward to protect the foundation itself. CodeQL, Scorecard and live fork-hardening gates remain Phase 5
-- Minimal C7 and the label-definition portion of C15 moved into Phase 1 as accepted. Broader drift remains Phase 3
-- The initial central metadata workflow has no trusted-base implementation until its first merge. Its bootstrap PR cannot demonstrate new target-trigger checks. Record that limit and verify them on a follow-up PR before enforcing them
-- Workspace unsafe code is `forbid` rather than `deny` to prevent crate attributes from weakening the rule. Only the explicitly allowed GPU crate manifests opt out of workspace lint inheritance
-- Tag creation is org-admin-only in the prepared Phase 1 ruleset. A workflow-token bypass has not been proved. Phase 4 must prove it in the sandbox or record a Track B blocker
-- Extra label definitions are reported and preserved for manual review. The bot never deletes definitions or changes issue/PR label assignments
-- The metrics writer exception is accepted for Phase 4 but not implemented or granted now
-- The original system v2 and Phase 0 snapshot stay unchanged. The accepted decision record amends their ambiguities and uses the canonical ThinkGraph name
-
-See the [rollout runbook](phase-1-runbook.md) for maintainer actions and the evidence gate. Do not mark Phase 1 complete or start Phase 2 until those steps pass.
+Independent fork-author verification follows when a second account participates. The approved sandbox substitute checks both rejection and recovery using the maintainer account. The research repositories retain their maintainer exemption. Protected release tags use the interim org-admin policy. Workflow-based tag creation is a Phase 4 gate. [Rollout runbook](phase-1-runbook.md)

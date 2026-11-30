@@ -2,7 +2,7 @@
 
 How GIKSN Research projects are run: who can do what, what they owe contributors and how people move between roles.
 
-Phase 1 provides validation and dry-run label sync. The [rollout runbook](docs/governance/phase-1-runbook.md) lists the settings and scenario gates that a maintainer must complete. Commands, dashboards, sweeps and automated releases are planned for later phases.
+Phase 1 provides contribution checks, PR guidance and label-definition sync. The [rollout runbook](docs/governance/phase-1-runbook.md) describes how to apply and verify these controls. Commands, dashboards, sweeps and automated releases are planned for later phases.
 
 ## Current maintainers
 
@@ -95,7 +95,7 @@ Missing a target is not a failure on its own. Missing it silently is. If a maint
 
 ## Merging
 
-Target merge rules, enforced after the maintainer applies and verifies the rulesets:
+The repository rulesets enforce these merge rules.
 
 - Every change reaches `main` through a pull request. Nobody, including admins, can push to `main` directly, force-push it or delete it.
 - Every required check must pass. Nobody can bypass checks.
@@ -168,7 +168,7 @@ Fixes are developed in a private security advisory fork. Advisories are publishe
 
 ## Releases
 
-Projects are pre-1.0 and may break APIs between minor versions. A release is a maintainer-merged pull request that bumps versions and updates the changelog. The Phase 1 release-tag ruleset will allow only org admins to create, update or delete `v*` tags. Workflow-token release authority remains a Phase 4 sandbox gate. Every changelog credits the contributors in it.
+Projects are pre-1.0 and may break APIs between minor versions. A release is a maintainer-merged pull request that bumps versions and updates the changelog. The Phase 1 release-tag ruleset allows only org admins to create, update or delete `v*` tags. Workflow-token release authority remains a Phase 4 sandbox gate. Every changelog credits the contributors in it.
 
 ## Account security
 
@@ -179,7 +179,7 @@ Projects are pre-1.0 and may break APIs between minor versions. A release is a m
 
 ## Operating the foundation
 
-Read the [Phase 1 runbook](docs/governance/phase-1-runbook.md) before enabling mutations or protection. `GIKSN_BOT_DISABLED=true` blocks writes. The checked-in config and writer callers also default to dry run. No GitHub App or maintainer team is needed in interim mode. The App and team paths stay switched off.
+Read the [Phase 1 runbook](docs/governance/phase-1-runbook.md) before enabling mutations or protection. `GIKSN_BOT_DISABLED=true` blocks writes. The shared defaults preview mutations. Each deployed repository opts in to PR guidance and label sync. Manual label runs preview by default. Select **Apply** to change definitions. No GitHub App or maintainer team is needed in interim mode. The App and team paths stay switched off.
 
 For RFP acceptance, follow the decision-record contract in that runbook. Until Phase 2, commands are recorded manually and do not execute automation.
 

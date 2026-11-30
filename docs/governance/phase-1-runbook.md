@@ -1,6 +1,6 @@
 # Phase 1 maintainer rollout
 
-Status: prepared for review. Canonical configuration is not live protection. Phase 1 finishes only when the scenarios below pass in the public sandbox and applicable production repositories. Do not start Phase 2 before that gate.
+Use this procedure to deploy the reviewed configuration and verify its effect. The [phase report](phase-1-report.md) records live evidence for each gate.
 
 ## Order
 
@@ -9,9 +9,9 @@ Status: prepared for review. Canonical configuration is not live protection. Pha
 3. Merge the sandbox foundation PR. It contains synthetic fixtures only. Leave the two production caller PRs open until sandbox validation passes.
 4. Back up live settings, classic branch protection, rulesets, labels and Actions settings. Confirm that every desired check exists and comes from GitHub Actions. Use the observed check-run names, including any reusable-workflow prefix, in canonical rulesets. Confirm a check belongs to integration ID 15368 by reading the check run's `app.id`.
 5. Apply the sandbox settings and rulesets as the maintainer. Read them back and compare with `config/`. Preserve classic protection until the replacement has been verified. Do not remove protection to make a failed check pass. Never use an integrity bypass.
-6. Prove merge queue admission, `merge_group` delivery, direct-push refusal and PR-only review bypass in the sandbox. If queue rules are rejected by the plan or API, stop and record the blocker. Do not replace the queue with an undocumented merge path.
-7. Review a PR that sets central `dry_run: false` and the sandbox writer caller inputs to `false`. Production callers stay in dry run. Run label sync in the sandbox, inspect the planned definitions and verify human-applied issue labels are untouched. Then run the mutation scenarios.
-8. After sandbox gates pass, merge each production caller PR. Enable its writer caller in a separate reviewed PR. Apply settings and rulesets as the maintainer, read them back then repeat applicable scenarios. A destructive label test or rejected push belongs only in the sandbox.
+6. Prove merge queue admission, `merge_group` delivery, direct-push refusal and successful queue completion in solo-maintainer mode in the sandbox. If queue rules are rejected by the plan or API, stop and record the blocker. Do not replace the queue with an undocumented merge path.
+7. Run the sandbox label workflow in preview mode and compare the label snapshots. Enable writes in the sandbox repository override and its callers through a PR. The shared default stays in dry run. The sandbox manual label workflow previews by default. Select `apply=true` to sync definitions. Verify the human-applied label on a disposable issue survives the sync.
+8. After sandbox gates pass, merge each production caller PR. Include the writer opt-in in a reviewed PR. Apply settings and rulesets as the maintainer, read them back then repeat applicable scenarios. A destructive label test or rejected push belongs only in the sandbox.
 9. Remove the central bootstrap exemption in a follow-up PR once rollout is complete. Its expiry is not extended automatically. Record live evidence in the phase report.
 
 Settings and rulesets are maintainer actions under system section 19.5. This runbook does not authorize a tool to apply them automatically.
@@ -47,35 +47,35 @@ gh api --method POST "repos/$repo/rulesets" --input config/rulesets/release-tags
 gh api "repos/$repo/rulesets?includes_parents=true"
 ```
 
-Use `integrity-automation.json` for `.github`. Before updating an existing ruleset, inspect its ID and owner then use its scoped update endpoint. Do not create duplicate rulesets. `integrity` has no bypass actors. `review` grants org admins an audited PR-only bypass while there is one maintainer. `release-tags` currently grants org admins only. The GitHub Actions tag bypass remains unproven and is a Phase 4 gate. No App, team or broader token is a Phase 1 prerequisite.
+Use `integrity-automation.json` for `.github`. Before updating an existing ruleset, inspect its ID and owner then use its scoped update endpoint. Do not create duplicate rulesets. `integrity` has no bypass actors. `review` requires zero approvals in solo-maintainer mode, including contributor PRs. CODEOWNERS requests review and GitHub still enforces repository merge permissions. When a second eligible reviewer joins, restore one code-owner approval after the last push, stale dismissal and no review bypass on all four repositories. Verify that a second person approves a queued PR. `release-tags` currently grants org admins only. The GitHub Actions tag bypass remains unproven and is a Phase 4 gate. No App, team or broader token is a Phase 1 prerequisite.
 
 ## Sandbox scenarios
 
-Record the PR, run URL, event, head SHA, expected result and actual result for every row. Unit fixtures are not substitutes for these live checks. Use a consenting separate test account for contributor policy cases. Do not create or store its credentials in a repository. A maintainer-author PR is exempt from the Rust linked-issue rule and cannot prove S4.
+Record the PR, run URL, event, head SHA, expected result and actual result for every row. Unit fixtures are not substitutes for these live checks. The approved single-account test uses a sandbox with no maintainer linked-issue exemption. Open a real PR, verify the missing-issue failure and link an issue assigned to the author. Keep the commit unchanged and verify the same bot comment resolves. Independent fork-author verification follows when another account participates.
 
 | Scenario | Procedure and evidence |
 | --- | --- |
-| S4 | Test-account PR with a populated testing section and no linked issue. Expect `policy` failure and, after writers are enabled, one owned guidance comment. Assign a real issue to that account and link it. Re-run metadata by editing the PR body. Expect policy success and the same comment resolved |
-| S5 | Test-account PR containing an unsigned commit. Expect read-only `dco` failure and guidance from the target workflow. Publish corrected signed-off history on a new branch, without force pushing shared history. Expect DCO success |
-| S6 | Test-account PR changes `crates/kernels/` without `## GPU results`. Expect `policy` failure. Add honest hardware and execution evidence or have a maintainer perform the GPU validation. Hosted CI never runs GPU code |
+| S4 | Sandbox fixture PR with a populated testing section and no linked issue. Expect `policy` failure and, after writers are enabled, one owned guidance comment. Assign a real issue to that account and link it. Re-run metadata by editing the PR body. Expect policy success and the same comment resolved |
+| S5 | Sandbox fixture PR containing an unsigned commit. Expect read-only `dco` failure and guidance from the target workflow. Publish corrected signed-off history on a new branch, without force pushing shared history. Expect DCO success |
+| S6 | Sandbox fixture PR changes `crates/kernels/` without `## GPU results`. Expect `policy` failure. Add honest hardware and execution evidence or have a maintainer perform the GPU validation. Hosted CI never runs GPU code |
 | S7 | In the sandbox only, try a signed-off disposable commit directly to `main` with the org admin identity. Expect a ruleset rejection. Retain the rejection, base SHA and ruleset read-back. If it succeeds, stop rollout and repair protection |
-| S13 | PR adds a numbered RFC marked Accepted with no Decision line. Expect `research` failure. A Draft with required sections should pass. A final decision must also match the trusted record and elapsed FCP |
+| S13 | PR adds a numbered RFP marked Accepted with no Decision line. Expect `research` failure. A Draft with required sections should pass. A final decision must also match the trusted record and elapsed FCP |
 | S14 | Apply a harmless synthetic label to a sandbox issue, note its assignment then remove a different unused canonical label definition manually. Run sync. Expect one owned drift issue and restoration. Re-run to resolve that same issue. Verify the issue's applied labels were unchanged |
 | S21 | No App variable or secret exists and config forces `actions-token`. Run all Phase 1 checks and writers. Expect interim identity with no App authentication error. App/team adapters are covered by unit tests only |
 | S16/S19 | With the kill switch set, verify no write occurs. Restore it then re-run the same event. Verify one comment and no duplicate drift issue. These additional Phase 1 guard checks do not complete all Phase 2 scenarios |
 | F03 | Open a fork PR with a workflow-only change. Verify the read-only run's approval state and that target metadata checks execute only trusted central code. Read `GITHUB_TOKEN` event suppression behavior from observed runs. No PR-controlled code receives an App credential |
 
-Required `title` and `policy` queue jobs report success without invoking a writer. DCO, research and unsafe scope validate the queued tree with read-only credentials. Verify all configured check contexts on the actual merge-group SHA.
+Required `title` and `policy` queue jobs report success without invoking a writer. DCO validates contributor commits. Research and unsafe scope validate the queued changes with read-only credentials. Verify all configured check contexts on the actual merge-group SHA.
 
-## RFC decision records until commands ship
+## RFP decision records until commands ship
 
-Phase 1 validates RFC decisions but does not implement command handlers. A maintainer may post `/fcp` as a human process record and announce the seven-day comment period manually. After seven calendar days, record a normal maintainer comment containing this hidden marker and an explanation. Replace all fixture values, including the real FCP comment ID and the design digest.
+Phase 1 validates RFP decisions but does not implement command handlers. A maintainer may post `/fcp` as a human process record and announce the seven-day comment period manually. After seven calendar days, record a normal maintainer comment containing this hidden marker and an explanation. Replace all fixture values, including the real FCP comment ID and the design digest.
 
 ```text
-<!-- giksn:rfc-decision {"status":"Accepted","reason":"Reason matching the RFC Decision line","design_sha256":"SHA256_OF_DESIGN","fcp_ends_at":"2026-12-08T12:00:00Z","fcp_comment_id":123} -->
+<!-- giksn:rfp-decision {"status":"Accepted","reason":"Reason matching the RFP Decision line","design_sha256":"SHA256_OF_DESIGN","fcp_ends_at":"2026-12-08T12:00:00Z","fcp_comment_id":123} -->
 ```
 
-Compute the digest from the exact RFC text with the exported `designDigest` function in `actions/bot/src/research.ts`. Status and Decision metadata lines are excluded. The validator checks the comment's live maintainer authority, the referenced maintainer `/fcp` comment, at least seven days since its last edit, decision comment timing and content digest. Later command automation must write this same contract and link the human decision command. Changes to a design after acceptance invalidate the record.
+Compute the digest from the exact RFP text with the exported `designDigest` function in `actions/bot/src/research.ts`. Status and Decision metadata lines are excluded. The validator checks the comment's live maintainer authority, the referenced maintainer `/fcp` comment, at least seven days since its last edit, decision comment timing and content digest. Later command automation must write this same contract and link the human decision command. Changes to a design after acceptance invalidate the record.
 
 ## Recovery
 
