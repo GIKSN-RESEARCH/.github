@@ -21,7 +21,7 @@ sla:
   triage_working_days: 3
   first_response_working_days: 3
   rereview_working_days: 2
-  rfc_fcp_days: 7
+  rfp_fcp_days: 7
 stale_prs:
   warn_after_days: 10
   close_after_days: 14
@@ -52,5 +52,5 @@ time:
 validation:
   max_file_bytes: 20971520
   template_prefixes:
-    [research/notes/0000-template.md, research/experiments/0000-template/, rfcs/0000-template.md]
+    [research/notes/0000-template.md, research/experiments/0000-template/, rfps/0000-template.md]
 bootstrap: []

@@ -33,7 +33,7 @@ export function section(body: string, heading: string): string {
 export function titleCheck(title: string): CheckResult {
   const valid =
     !/[\r\n]/.test(title) &&
-    /^(feat|fix|docs|research|rfc|test|refactor|perf|chore)(\([A-Za-z0-9][^()\s]*\))?!?: \S.*$/.test(
+    /^(feat|fix|docs|research|rfp|test|refactor|perf|chore)(\([A-Za-z0-9][^()\s]*\))?!?: \S.*$/.test(
       title,
     );
   return {
