@@ -1,6 +1,6 @@
-name: RFC proposal
-description: Propose a design before writing the RFC
-labels: ["rfc", "needs-triage"]
+name: Request for Proposal (RFP)
+description: Propose a design before writing the RFP
+labels: ["rfp", "needs-triage"]
 body:
   - type: textarea
     id: summary

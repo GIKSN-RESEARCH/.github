@@ -17,8 +17,8 @@ Phase 1 provides validation and dry-run label sync. The [rollout runbook](docs/g
 | Contributor | Open issues and pull requests, claim issues, review | None needed | Anyone |
 | Triager | Label, assign, close and reopen issues and pull requests | Triage | Consistent, accurate triage help over at least a month, nominated by a maintainer |
 | Reviewer | Approval counts as code owner approval for their areas | Write, listed in CODEOWNERS for those areas | At least 5 substantive merged contributions in the area and 10 useful reviews, nominated by a maintainer |
-| Maintainer | Merge, manage releases, run RFCs, moderate | Maintain | At least 3 months as an active reviewer, nominated by a maintainer, no objection from other maintainers within 7 days |
-| Lead maintainer | Final decision when consensus fails, owns governance changes | Admin | Founder. Changes through an RFC |
+| Maintainer | Merge, manage releases, run RFPs, moderate | Maintain | At least 3 months as an active reviewer, nominated by a maintainer, no objection from other maintainers within 7 days |
+| Lead maintainer | Final decision when consensus fails, owns governance changes | Admin | Founder. Changes through an RFP |
 
 Nominations happen in a private maintainer discussion. The person is asked before anything is announced. Every promotion is announced in Discussions and recorded in this file.
 
@@ -30,7 +30,7 @@ Nominations happen in a private maintainer discussion. The person is asked befor
 | First response on a ready pull request | 3 working days | Manual review queue until Phase 3 |
 | Re-review after the author pushes changes | 2 working days | Manual review queue until Phase 3 |
 | Acknowledge a security report | 3 working days | Security advisory timeline |
-| Close an RFC's final comment period | 7 days after it opens | RFC status line |
+| Close an RFP's final comment period | 7 days after it opens | RFP status line |
 | Credit contributors | Every release | Maintainer-written release notes until Phase 4 |
 
 Missing a target is not a failure on its own. Missing it silently is. If a maintainer can't meet a target, they say so on the issue or pull request.
@@ -73,7 +73,7 @@ Missing a target is not a failure on its own. Missing it silently is. If a maint
 - [ ] The numbers in `README.md` match `results.json`
 - [ ] The conclusion doesn't claim more than the data shows. Negative results are welcome
 
-### RFC
+### Request for Proposal (RFP)
 
 - [ ] The motivation is clear and the alternatives are real ones
 - [ ] There is a verification plan
@@ -110,7 +110,7 @@ Target merge rules, enforced after the maintainer applies and verifies the rules
 3. They decide one of:
    - **Claimable:** add `help wanted`, or `good first issue` if it meets the bar below. Remove `needs-triage`.
    - **Maintainer work:** remove `needs-triage` and assign it.
-   - **Needs a design first:** add `needs-rfc`.
+   - **Needs a design first:** add `needs-rfp`.
    - **Won't do:** close it with a one-line reason.
 4. `blocked` is added with a link to the blocking issue, and removed when that lands.
 
@@ -130,9 +130,9 @@ If it fails any of these, it is `help wanted` instead.
 ## Decisions
 
 - **Day-to-day:** lazy consensus. A maintainer proposes, and silence for 3 working days means agreement.
-- **Public APIs, file formats and architecture:** the RFC process in CONTRIBUTING.md.
-- **Disagreement:** argued in the open on the issue or RFC. If maintainers can't agree, the lead maintainer decides and writes down why.
-- **Governance changes:** an RFC in the `.github` repository.
+- **Public APIs, file formats and architecture:** the RFP process in CONTRIBUTING.md.
+- **Disagreement:** argued in the open on the issue or RFP. If maintainers can't agree, the lead maintainer decides and writes down why.
+- **Governance changes:** an RFP in the `.github` repository.
 
 ## Code of Conduct enforcement
 
@@ -176,7 +176,7 @@ Projects are pre-1.0 and may break APIs between minor versions. A release is a m
 
 Read the [Phase 1 runbook](docs/governance/phase-1-runbook.md) before enabling mutations or protection. `GIKSN_BOT_DISABLED=true` blocks writes. The checked-in config and writer callers also default to dry run. No GitHub App or maintainer team is needed in interim mode. The App and team paths stay switched off.
 
-For RFC acceptance, follow the decision-record contract in that runbook. Until Phase 2, commands are recorded manually and do not execute automation.
+For RFP acceptance, follow the decision-record contract in that runbook. Until Phase 2, commands are recorded manually and do not execute automation.
 
 ## Stepping down
 

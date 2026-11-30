@@ -1,6 +1,6 @@
 # Accepted foundation decisions
 
-The lead maintainer accepted all five Phase 0 recommendations in the conversation on 2026-11-30 and asked to continue setup. These decisions amend the preserved [system v2](system.md). The [Phase 0 audit](audit-2026-11-29.md) remains a historical snapshot. References to `agents` in that snapshot mean the repository now named `ThinkGraph`.
+The lead maintainer accepted all five Phase 0 recommendations in the conversation on 2026-11-30 and asked to continue setup. These decisions are part of the [active governance specification](system-v3.md). The [original v2 specification](system.md) preserves the audit baseline. The [Phase 0 audit](audit-2026-11-29.md) remains a historical snapshot. References to `agents` in that snapshot mean the repository now named `ThinkGraph`.
 
 | Decision | Accepted resolution | First delivery |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The lead maintainer accepted all five Phase 0 recommendations in the conversatio
 | F07 | The clock policy above is explicit. No claim or stale sweeper is deployed yet |
 | F08 | Recovery uses a new signed-off branch and pull request. No force push or admin check bypass is introduced |
 | F09 | The automation profile owns format, typecheck, tests, schema, bundle, dependency and workflow checks. The central bootstrap rule expires on 2026-12-14 |
-| F10 | Exact note and RFC template paths and the experiment template subtree are exempt. Real numbered research artifacts are validated |
+| F10 | Exact note and RFP template paths and the experiment template subtree are exempt. Real numbered research artifacts are validated |
 | F11 | Owned hidden markers, per-repository writer concurrency, a successful-mutation cap of 50, pagination and fail-closed API reads define the Phase 1 state contract. Duplicate delivery is tested |
 | F12 | App/team adapters are unit tested and disabled. Project sync, cross-repo dashboards and other Track B components remain future construction |
 

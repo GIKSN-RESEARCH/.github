@@ -4,9 +4,9 @@ import { unsafeCheck, rustCode } from "../src/unsafe.js";
 import { MaintainerResolver } from "../src/maintainers.js";
 import { config, context, FakeGitHub } from "./fake.js";
 
-function rfc(status = "Draft", reason = ""): string {
+function rfp(status = "Draft", reason = ""): string {
   return (
-    "# RFC 0001: Fixture\n\n- Status: " +
+    "# RFP 0001: Fixture\n\n- Status: " +
     status +
     "\n- Author: @alice\n- Created: 2026-11-30\n- Discussion: https://github.com/GIKSN-RESEARCH/bot-sandbox/pull/101\n- Decision: " +
     reason +
@@ -18,7 +18,7 @@ describe("research validation", () => {
     const api = new FakeGitHub(),
       c = config(),
       ctx = context();
-    api.files.set("rfcs/0000-template.md", "Placeholders");
+    api.files.set("rfps/0000-template.md", "Placeholders");
     api.files.set("research/experiments/0000-template/results.json", "{}");
     const files = [...api.files.keys()].map((filename) => ({ filename, status: "added" }));
     expect(
@@ -30,11 +30,11 @@ describe("research validation", () => {
     const api = new FakeGitHub(),
       c = config(),
       ctx = context();
-    api.files.set("rfcs/0000-template-actual.md", "No sections");
+    api.files.set("rfps/0000-template-actual.md", "No sections");
     expect(
       (
         await researchCheck(api, new MaintainerResolver(api, c, "actions-token"), c, ctx, [
-          { filename: "rfcs/0000-template-actual.md", status: "added" },
+          { filename: "rfps/0000-template-actual.md", status: "added" },
         ])
       ).findings.length,
     ).toBeGreaterThan(0);
@@ -72,25 +72,25 @@ describe("research validation", () => {
     const api = new FakeGitHub(),
       c = config(),
       ctx = context();
-    api.files.set("rfcs/0001-fixture.md", rfc("Accepted"));
+    api.files.set("rfps/0001-fixture.md", rfp("Accepted"));
     const result = await researchCheck(
       api,
       new MaintainerResolver(api, c, "actions-token"),
       c,
       ctx,
-      [{ filename: "rfcs/0001-fixture.md", status: "added" }],
+      [{ filename: "rfps/0001-fixture.md", status: "added" }],
     );
-    expect(result.findings.map((f) => f.code)).toContain("rfc-decision");
+    expect(result.findings.map((f) => f.code)).toContain("rfp-decision");
   });
-  it("accepts draft RFCs without a decision record", async () => {
+  it("accepts draft RFPs without a decision record", async () => {
     const api = new FakeGitHub(),
       c = config(),
       ctx = context();
-    api.files.set("rfcs/0001-fixture.md", rfc());
+    api.files.set("rfps/0001-fixture.md", rfp());
     expect(
       (
         await researchCheck(api, new MaintainerResolver(api, c, "actions-token"), c, ctx, [
-          { filename: "rfcs/0001-fixture.md", status: "added" },
+          { filename: "rfps/0001-fixture.md", status: "added" },
         ])
       ).findings,
     ).toEqual([]);
@@ -99,8 +99,8 @@ describe("research validation", () => {
     const api = new FakeGitHub(),
       c = config(),
       ctx = context();
-    const source = rfc("Accepted", "The fixture is correct"),
-      path = "rfcs/0001-fixture.md";
+    const source = rfp("Accepted", "The fixture is correct"),
+      path = "rfps/0001-fixture.md";
     api.files.set(path, source);
     api.commentList.push({
       id: 2,
@@ -113,7 +113,7 @@ describe("research validation", () => {
       author: { login: "SiddharthManjul", type: "User" },
       createdAt: "2026-11-29T00:00:00Z",
       body:
-        "<!-- giksn:rfc-decision " +
+        "<!-- giksn:rfp-decision " +
         JSON.stringify({
           status: "Accepted",
           reason: "The fixture is correct",
@@ -134,26 +134,26 @@ describe("research validation", () => {
       );
     expect((await check()).findings).toEqual([]);
     api.commentList.find((c) => c.id === 2)!.createdAt = "2026-11-27T00:00:00Z";
-    expect((await check()).findings.map((f) => f.code)).toContain("rfc-record");
+    expect((await check()).findings.map((f) => f.code)).toContain("rfp-record");
     api.commentList.find((c) => c.id === 2)!.createdAt = "2026-11-21T00:00:00Z";
     api.commentList.find((c) => c.id === 2)!.updatedAt = "2026-11-27T00:00:00Z";
-    expect((await check()).findings.map((f) => f.code)).toContain("rfc-record");
+    expect((await check()).findings.map((f) => f.code)).toContain("rfp-record");
     delete api.commentList.find((c) => c.id === 2)!.updatedAt;
     api.files.set(path, source.replace("The contract.", "A different contract."));
-    expect((await check()).findings.map((f) => f.code)).toContain("rfc-record");
+    expect((await check()).findings.map((f) => f.code)).toContain("rfp-record");
   });
   it("does not accept a forged decision from a contributor", async () => {
     const api = new FakeGitHub(),
       c = config(),
       ctx = context();
-    const source = rfc("Accepted", "Looks fine");
-    api.files.set("rfcs/0001-fixture.md", source);
+    const source = rfp("Accepted", "Looks fine");
+    api.files.set("rfps/0001-fixture.md", source);
     api.commentList.push({
       id: 1,
       author: { login: "alice", type: "User" },
       createdAt: "2026-11-29T00:00:00Z",
       body:
-        "<!-- giksn:rfc-decision " +
+        "<!-- giksn:rfp-decision " +
         JSON.stringify({
           status: "Accepted",
           reason: "Looks fine",
@@ -166,15 +166,15 @@ describe("research validation", () => {
     expect(
       (
         await researchCheck(api, new MaintainerResolver(api, c, "actions-token"), c, ctx, [
-          { filename: "rfcs/0001-fixture.md", status: "modified" },
+          { filename: "rfps/0001-fixture.md", status: "modified" },
         ])
       ).findings.map((f) => f.code),
-    ).toContain("rfc-record");
+    ).toContain("rfp-record");
   });
   it("ignores only status and decision metadata when binding the design", () => {
-    expect(designDigest(rfc("Accepted", "Reason"))).toBe(designDigest(rfc()));
-    expect(designDigest(rfc().replace("A design.", "Another design."))).not.toBe(
-      designDigest(rfc()),
+    expect(designDigest(rfp("Accepted", "Reason"))).toBe(designDigest(rfp()));
+    expect(designDigest(rfp().replace("A design.", "Another design."))).not.toBe(
+      designDigest(rfp()),
     );
   });
   it("validates a complete reproducible experiment", async () => {
@@ -296,24 +296,43 @@ it("refuses manifest suppression in an allowed unsafe crate", async () => {
 });
 
 it("binds status-like and decision-like design bullets to the digest", () => {
-  const first = rfc().replace("The contract.", "- Decision: contract one");
+  const first = rfp().replace("The contract.", "- Decision: contract one");
   const second = first.replace("contract one", "contract two");
   expect(designDigest(first)).not.toBe(designDigest(second));
 });
 
-it("refuses duplicate RFC status metadata", async () => {
+it("refuses duplicate RFP status metadata", async () => {
   const api = new FakeGitHub(),
     c = config(),
     ctx = context();
   api.files.set(
-    "rfcs/0001-fixture.md",
-    rfc().replace("- Status: Draft", "- Status: Draft\n- Status: Accepted"),
+    "rfps/0001-fixture.md",
+    rfp().replace("- Status: Draft", "- Status: Draft\n- Status: Accepted"),
   );
   expect(
     (
       await researchCheck(api, new MaintainerResolver(api, c, "actions-token"), c, ctx, [
-        { filename: "rfcs/0001-fixture.md", status: "added" },
+        { filename: "rfps/0001-fixture.md", status: "added" },
       ])
     ).findings.map((f) => f.code),
-  ).toContain("rfc-status");
+  ).toContain("rfp-status");
+});
+
+it("requires proposals in the canonical RFP directory and permits moving old records", async () => {
+  const api = new FakeGitHub(),
+    c = config(),
+    ctx = context();
+  const oldPath = "rfcs/0001-fixture.md";
+  const newPath = "rfps/0001-fixture.md";
+  api.files.set(newPath, rfp());
+  const resolver = new MaintainerResolver(api, c, "actions-token");
+  const wrong = await researchCheck(api, resolver, c, ctx, [
+    { filename: oldPath, status: "added" },
+  ]);
+  expect(wrong.findings.map((f) => f.code)).toContain("proposal-location");
+  const moved = await researchCheck(api, resolver, c, ctx, [
+    { filename: oldPath, status: "removed" },
+    { filename: newPath, previousFilename: oldPath, status: "renamed" },
+  ]);
+  expect(moved.findings).toEqual([]);
 });

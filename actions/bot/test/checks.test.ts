@@ -9,11 +9,12 @@ describe("title check", () => {
     "fix(core): handle empty input",
     "feat!: change the wire format",
     "research: compare reducers",
-    "rfc: define messages",
+    "rfp: define messages",
   ])("accepts %s", (title) => expect(titleCheck(title).findings).toEqual([]));
   it.each([
     "Update README",
     "revert: a change",
+    "rfc: retired proposal type",
     "docs: ",
     "docs: ok\nfix: injected",
     "DOCS: capitals",
