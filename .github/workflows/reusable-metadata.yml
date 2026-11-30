@@ -22,7 +22,7 @@ jobs:
       pull-requests: write
       issues: read
     concurrency:
-      group: giksn-metadata-${{ github.repository }}
+      group: giksn-metadata-${{ github.repository }}-${{ github.event.pull_request.number }}
       cancel-in-progress: false
     outputs:
       title: ${{ steps.bot.outputs.title }}
