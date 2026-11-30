@@ -14,7 +14,7 @@ export interface AppToken {
 export interface AppPermissions {
   contents: "read";
   metadata: "read";
-  pull_requests: "read";
+  pull_requests: "read" | "write";
   issues: "read" | "write";
   members?: "read";
 }
@@ -47,7 +47,7 @@ export async function resolveIdentity(
   owner: string,
   repo: string,
   mint: MintAppToken = mintAppToken,
-  writesIssues = false,
+  writeTarget: "issues" | "pull_requests" | "none" = "none",
 ): Promise<Identity> {
   if (!credentials.workflowToken) throw new Error("A workflow token is required");
   if (config.identity.mode === "actions-token" || !credentials.appId) {
@@ -63,8 +63,8 @@ export async function resolveIdentity(
   const permissions: AppPermissions = {
     contents: "read",
     metadata: "read",
-    pull_requests: "read",
-    issues: writesIssues ? "write" : "read",
+    pull_requests: writeTarget === "pull_requests" ? "write" : "read",
+    issues: writeTarget === "issues" ? "write" : "read",
   };
   if (config.maintainers.source === "team") permissions.members = "read";
   const result = await mint(credentials.appId, credentials.privateKey, owner, repo, permissions);
