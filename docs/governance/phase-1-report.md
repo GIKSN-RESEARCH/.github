@@ -29,7 +29,7 @@ The sandbox also exercised the writer kill switch and caught a missing permissio
 
 The central foundation merged in [PR #2](https://github.com/GIKSN-RESEARCH/.github/pull/2). Its initial read-only rollout verified the assigned-issue check against an actual central PR. [Failure](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46430208192), [recovery](https://github.com/GIKSN-RESEARCH/.github/actions/runs/46430349432)
 
-The [central writer rollout](https://github.com/GIKSN-RESEARCH/.github/pull/4), [inference callers](https://github.com/GIKSN-RESEARCH/inference/pull/11) and [ThinkGraph callers](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/15) track deployment. Record production control read-backs, label receipts and actual merge-group results on the [rollout issue](https://github.com/GIKSN-RESEARCH/.github/issues/3).
+The central production writer now checks assigned-issue links and maintains contributor guidance on live pull requests. The [central writer rollout](https://github.com/GIKSN-RESEARCH/.github/pull/4), [inference callers](https://github.com/GIKSN-RESEARCH/inference/pull/11) and [ThinkGraph callers](https://github.com/GIKSN-RESEARCH/ThinkGraph/pull/15) track deployment. Record production control read-backs, label receipts and actual merge-group results on the [rollout issue](https://github.com/GIKSN-RESEARCH/.github/issues/3).
 
 ## Deferred verification
 
